@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>Ozu Guessr</title>
+<meta name="description" content="Guess the osu! song from a gameplay clip, name the map from a blurred background, and climb the daily leaderboard. Free, in your browser.">
+<meta name="theme-color" content="#0b1030">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OzuGuessr">
+<meta property="og:title" content="OzuGuessr: the osu! guessing game">
+<meta property="og:description" content="Guess the song from a clip, name the map from a blurred background, beat the daily leaderboard. Play solo or challenge friends.">
+<meta property="og:url" content="https://shibaa73.github.io/#Apps/OzuGuessr.html">
+<meta property="og:image" content="https://shibaa73.github.io/assets/og-ozuguessr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OzuGuessr: guess osu! songs, maps and more">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OzuGuessr: the osu! guessing game">
+<meta name="twitter:description" content="Guess the song from a clip, name the map from a blurred background, beat the daily leaderboard.">
+<meta name="twitter:image" content="https://shibaa73.github.io/assets/og-ozuguessr.png">
 <link rel="preconnect" href="https://ozu-server.shibagd73.workers.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,6 +325,12 @@ body.ingame .wrap{max-width:1120px}
 /* ---------- streak, hints, spectating, rematch ---------- */
 .streak{display:block;font:600 .84rem 'Fredoka',sans-serif;color:#ffb347;margin-top:2px}.streak:empty{display:none}
 .streak.big{font-size:1.05rem;margin:10px 0 0}
+.chban,.warnbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px;padding:10px 12px;border:1px solid rgba(79,216,255,.35);background:rgba(79,216,255,.08);font-size:.92rem;line-height:1.35}
+.chban b{color:#4fd8ff}.chban .sp,.warnbar .sp{flex:1;min-width:0}.chban[hidden],.warnbar[hidden]{display:none}
+.warnbar{border-color:rgba(255,179,71,.45);background:rgba(255,179,71,.09);color:#ffd9a0}.warnbar.hot{border-color:#ff8a5c;background:rgba(255,106,60,.14);color:#ffcbb5}
+.sbadge{display:inline-flex;align-items:center;margin-left:10px;padding:2px 10px;border-radius:999px;font:600 .85rem 'Fredoka',sans-serif;color:#ffb347;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.4);vertical-align:middle}.sbadge[hidden]{display:none}
+.rvb{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.9rem;padding:0 4px;opacity:.4}.rvb:hover,.rvb.on{opacity:1;color:#ffb347}.pl.rv{box-shadow:inset 3px 0 0 #ffb347}
+.stt{width:100%;border-collapse:collapse;font-size:.86rem}.stt th,.stt td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--border)}.stt th:first-child,.stt td:first-child{text-align:left}.stt th{color:var(--muted);font-weight:600}.stt .bar{display:inline-block;height:8px;background:var(--teal);vertical-align:middle;margin-right:6px}
 .badge.spec{--c:#7cc7ff}
 .hintrow{display:flex;align-items:center;gap:12px;margin:2px 0 8px;min-height:38px}.hintrow[hidden]{display:none}
 .hintrow .btn{padding:7px 14px;font-size:.84rem}
@@ -385,18 +406,18 @@ body.ingame .wrap{max-width:1120px}
 .fxflash{position:absolute;inset:0;background:#fff;pointer-events:none;animation:ozflash .7s ease-out both}
 .fxpt{position:absolute;left:50%;top:45%;width:var(--s,18px);height:var(--s,18px);margin:calc(var(--s,18px)/-2) 0 0 calc(var(--s,18px)/-2);border-radius:50%;background:var(--c,#fff);border:3px solid #fff;pointer-events:none;animation:ozfly var(--d,1.4s) cubic-bezier(.1,.8,.3,1) both}
 .fxring{position:absolute;left:50%;top:45%;width:20px;height:20px;margin:-10px;border-radius:50%;border:5px solid var(--c,#fff);pointer-events:none;animation:ozring 1.2s ease-out both;animation-delay:var(--w,0s)}
-#ozfx.shake{animation:ozshake .5s linear both}#ozfx.shake2{animation:ozshake .8s linear 2 both}
+#ozfx.shake{animation:ozshake .55s ease-in-out both}#ozfx.shake2{animation:ozshake .7s ease-in-out 2 both}
 #ozfx.t3 .fxans{text-shadow:3px 0 #ff2e6e,-3px 0 #26e6ff;animation:ozglitch .35s steps(2) infinite}
 #ozfx.t4 .fxans{background:linear-gradient(90deg,#fff,#ffd1e8,#ff7ab3,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ozshine 1.2s linear infinite;filter:drop-shadow(0 0 22px #ff66aa)}
 #ozfx.x .fxans{color:#cfd3dc;font-size:clamp(1.6rem,6vw,3rem)}
-body.pshake{animation:ozshake .5s linear}
+body.pshake{animation:ozshake .6s ease-in-out}
 @keyframes ozfog{to{transform:translateX(6%) scale(1.15)}}@keyframes ozripple{to{background-position:0 0;transform:scale(1.18)}}
 @keyframes ozembers{to{background-position:0 -70px,20px -60px}}@keyframes ozflick{50%{opacity:.5}}
 @keyframes ozghost{0%{opacity:1}8%{opacity:0}9%{opacity:1}46%{opacity:.2}47%{opacity:1}}@keyframes ozspin{to{transform:rotate(360deg) scale(1.6)}}
 @keyframes ozbeat{50%{scale:1.1}}@keyframes ozapp{0%{scale:2.6;opacity:0}20%{opacity:1}100%{scale:1;opacity:.2}}
 @keyframes ozflash{0%{opacity:1}100%{opacity:0}}@keyframes ozfly{0%{transform:translate(0,0) scale(.2);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
 @keyframes ozring{0%{transform:scale(.2);opacity:1}100%{transform:scale(34);opacity:0}}
-@keyframes ozshake{0%,100%{translate:0}10%{translate:-9px 4px}20%{translate:8px -6px}30%{translate:-7px -3px}40%{translate:9px 5px}50%{translate:-6px 6px}60%{translate:7px -4px}70%{translate:-8px 2px}80%{translate:6px -5px}90%{translate:-4px 3px}}
+@keyframes ozshake{0%,100%{translate:0 0}8%{translate:-7px 3px}18%{translate:6px -5px}30%{translate:-5px -2px}42%{translate:4px 3px}56%{translate:-3px 2px}70%{translate:2px -1px}85%{translate:-1px 1px}}
 @keyframes ozglitch{0%{translate:-3px 0}50%{translate:3px 1px}100%{translate:0 -1px}}@keyframes ozshine{to{background-position:-200% 0}}@keyframes ozdots{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){#ozfx{display:none!important}}
 @media (max-width:900px){.orr{grid-template-columns:1fr 1fr auto}.orr>div:nth-child(3){grid-column:1/-1;order:5}.ozq{padding:10px 14px}.ozq h3{font-size:1.1rem}.ozq small{margin-bottom:4px}
@@ -461,7 +482,7 @@ body.pshake{animation:ozshake .5s linear}
 body.ozs #ozscene{display:block}
 body.ozs .ambient,body.ozs .watermark,body.ozs header{display:none}
 body.ozs{padding-top:10px;padding-bottom:130px;background:#06020d}
-.ozw{position:absolute;left:0;right:0;top:0;height:500vh;background:var(--sky);transform:translateY(calc(var(--cam,0)*-400vh));transition:transform 1.8s cubic-bezier(.5,0,.2,1)}
+.ozw{position:absolute;left:0;right:0;top:0;height:500vh;background:var(--sky);transform:translateY(calc(var(--cam,0)*-400vh));transition:transform 2.4s cubic-bezier(.45,.02,.12,1)}
 .dcrt{position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='3'%3E%3Crect width='1' height='1' fill='black' fill-opacity='.08'/%3E%3C/svg%3E");opacity:.8}
 #ozscene .dcrt{position:fixed}
 .ozship{position:absolute;left:6vw;top:11vh;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3d2,var(--pink-2));box-shadow:0 0 0 5px #fff,0 0 40px rgba(255,122,179,.8);display:grid;place-items:center;animation:ozbob 3.2s ease-in-out infinite}
@@ -519,13 +540,18 @@ body.ozs #board .pcard,body.ozs #board>*{background:rgba(8,10,26,.7)}
 .dcur .tr{position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--oc,#ff7ab3);opacity:0;animation:oztrail .7s linear infinite}
 .dcur .tr:nth-child(2){animation-delay:.14s}.dcur .tr:nth-child(3){animation-delay:.28s}.dcur .tr:nth-child(4){animation-delay:.42s}
 @keyframes oztrail{0%{top:0;opacity:.7}100%{top:-90px;opacity:0;scale:.3}}
+.dstream{position:absolute;left:0;right:0;top:0;height:200%;pointer-events:none;opacity:0;transition:opacity .25s;animation:ozstream .45s linear infinite;
+  background:linear-gradient(transparent,rgba(255,255,255,.55),transparent) 7% 0/2px 25% repeat-y,linear-gradient(transparent,rgba(255,255,255,.4),transparent) 19% 0/2px 12.5% repeat-y,linear-gradient(transparent,rgba(255,255,255,.5),transparent) 33% 0/2px 16.6667% repeat-y,linear-gradient(transparent,rgba(255,255,255,.35),transparent) 47% 0/2px 8.3333% repeat-y,linear-gradient(transparent,rgba(255,255,255,.5),transparent) 61% 0/2px 25% repeat-y,linear-gradient(transparent,rgba(255,255,255,.4),transparent) 74% 0/2px 12.5% repeat-y,linear-gradient(transparent,rgba(255,255,255,.55),transparent) 86% 0/2px 16.6667% repeat-y,linear-gradient(transparent,rgba(255,255,255,.35),transparent) 95% 0/2px 6.25% repeat-y}
+@keyframes ozstream{to{transform:translateY(-50%)}}
+.dpulse{position:absolute;left:50%;top:46%;width:28px;height:28px;margin:-14px;border-radius:50%;border:3px solid var(--c,#fff);pointer-events:none;animation:ozpulse .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes ozpulse{from{scale:.6;opacity:.9}to{scale:7;opacity:0}}
 .dcur.land .tr{display:none}.dcur.land::after{content:'';position:absolute;inset:-16px;border-radius:50%;border:3px solid #fff;animation:ozring2 .9s ease-out both}
 @keyframes ozring2{from{scale:.4;opacity:1}to{scale:2.4;opacity:0}}
 .dtag{position:absolute;left:50%;top:calc(46% - 74px);translate:-50% 0;rotate:-8deg;padding:8px 14px;background:rgba(8,10,26,.9);border:2px solid rgba(255,255,255,.5);clip-path:var(--notch);font:700 .95rem 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#cfe3ff;white-space:nowrap;display:flex;gap:8px;animation:ozbob 1.4s ease-in-out infinite}
 .dtag.land{animation:none;rotate:0deg;top:calc(46% - 62px)}
 #ozfx .fxmain{inset:auto 0 0 0;top:54%;align-content:start;gap:8px}
 #ozfx .fxtier{order:1;font:700 clamp(1.5rem,5.6vw,3rem) 'IBM Plex Mono',monospace;letter-spacing:.14em;text-shadow:0 0 26px var(--tc,#fff)}
-#ozfx .fxans{order:2;font:600 clamp(1.1rem,3.4vw,1.8rem) 'IBM Plex Mono',monospace;scale:1;text-shadow:none;color:#fff}
+#ozfx .fxans{order:2;font:600 clamp(1.1rem,3.4vw,1.8rem) 'IBM Plex Mono',monospace;scale:.9;text-shadow:none;color:#fff}#ozfx .fxans.in{scale:1;transition:scale .55s cubic-bezier(.2,1.5,.4,1) .12s,opacity .3s .12s}
 #ozfx .fxpts{order:3;font:700 clamp(.9rem,2.6vw,1.3rem) 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--tc,#fff)}
 .fxdesc{order:4;font:500 .85rem 'IBM Plex Mono',monospace;letter-spacing:.12em;color:rgba(255,255,255,.55);opacity:0}.fxdesc.in{opacity:1;transition:opacity .5s .8s}
 #ozfx .fxwho{order:0}
@@ -696,7 +722,8 @@ body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #ga
   <p id="gerr" role="alert" hidden></p>
 
   <section class="sec" id="menu">
-    <h2>Play</h2>
+    <h2>Play<span class="sbadge" id="sbadge" hidden></span></h2>
+    <div class="chban" id="chBan" hidden></div><div class="warnbar" id="warnBar" hidden></div>
     <div class="fld"><label for="nick">Your name</label><input id="nick" maxlength="20" autocomplete="off"></div>
     <h3 class="grp">Daily <small>same for everyone, once a day</small></h3>
     <div class="modes">
@@ -818,9 +845,10 @@ body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #ga
     <div id="teamEnd" class="teamwin" hidden></div><p class="muted" id="sgEnd" style="margin-top:8px"></p>
     <p class="muted" id="finalNote" style="margin-top:8px"></p>
     <p class="streak big" id="streakEnd" hidden></p>
+    <p class="muted" id="chRes" style="margin-top:6px"></p>
     <p class="muted" id="rmNote" style="margin-top:6px"></p>
     <p class="muted" id="shareNote"></p><img id="shareImg" alt="Your result card" hidden style="max-width:100%;margin-top:10px;border-radius:12px">
-    <div class="row"><button class="btn go" id="again" type="button">Rematch</button><button class="btn" id="shareCard" type="button" hidden>Share card</button><button class="btn" id="leave2" type="button">Leave</button></div>
+    <div class="row"><button class="btn go" id="again" type="button">Rematch</button><button class="btn" id="shareCard" type="button" hidden>Share card</button><button class="btn" id="chBtn" type="button" hidden>Challenge a friend</button><button class="btn" id="leave2" type="button">Leave</button></div>
   </section>
 
   <section class="sec" id="lb">
@@ -932,7 +960,7 @@ $('seek').oninput=e=>{if(V&&V.preview){pa.currentTime=+e.target.value;return}if(
 $('pp').onclick=()=>{if(V&&V.preview){pa.paused?pa.play().catch(()=>{}):pa.pause();return}if(!ytReady)return;const on=yt.getPlayerState()===1;on?yt.pauseVideo():yt.playVideo();$('pp').textContent=on?'Play':'Pause'};
 
 /* ---------- connection ---------- */
-let pingT=0,myPing=null,idleClosed=false;
+let pingT=0,myPing=null,idleClosed=false,pingAt=0,lastPB=null;
 const pbucket=ms=>ms==null?'x':ms<120?0:ms<300?1:2;
 const pdot=p=>{const ms=p.id===me&&myPing!=null?myPing:p.ms,d=el('b','pd l'+pbucket(ms));d.title=ms==null?'ping unknown':Math.round(ms)+' ms';return d};
 function paintPing(){const e=$('pingdot');if(!e)return;if(!ws||myPing==null){e.hidden=true;return}e.hidden=false;e.className='l'+pbucket(myPing);e.textContent=Math.round(myPing)+' ms';e.title='Your connection to the game server. If this is red, the lag is yours.'}
@@ -941,8 +969,9 @@ function connect(c,create){
   const name=$('nick').value.trim()||(solo()?'Player':'');if(!name){kind=null;return status('Type a name first.')}
   try{localStorage.setItem('ozu:nick',name)}catch(e){}
   idleClosed=false;$('again').disabled=false;err('');svErr='';status('Connecting…');code=c;ws=new WebSocket(API.replace(/^http/,'ws')+'/lobby/'+c);
-  ws.onopen=async()=>{const token=await getTok();tx({t:'join',name,create,daily:daily(),kind:kind==='bgsolo'?'bg':kind==='ozsolo'||kind==='ozdaily'?'oz':undefined,token});clearInterval(pingT);myPing=null;const pg=()=>{if(ws&&ws.readyState===1)tx({t:'ping',ts:Date.now()})};setTimeout(pg,600);pingT=setInterval(pg,3000)};
-  ws.onmessage=e=>{const m=JSON.parse(e.data);
+  ws.onopen=async()=>{const token=await getTok();tx({t:'join',name,create,daily:daily(),kind:kind==='bgsolo'?'bg':kind==='ozsolo'||kind==='ozdaily'?'oz':undefined,token});clearInterval(pingT);myPing=null;lastPB=null;const pg=()=>{if(ws&&ws.readyState===1){pingAt=performance.now();ws.send('ping')}};   /* the plain word is answered by the server runtime without waking the game object */setTimeout(pg,600);pingT=setInterval(pg,3000)};
+  ws.onmessage=e=>{if(e.data==='pong'){myPing=Math.max(0,performance.now()-pingAt);paintPing();const b=pbucket(myPing);if(b!==lastPB){lastPB=b;tx({t:'lat',ms:myPing})}return}
+    const m=JSON.parse(e.data);
     if(m.t==='hello')me=m.id;else if(m.t==='names')NAMES={song:m.songs,artist:m.artists};
     else if(m.t==='caps'){CAPS={...CAPS,bg:m.bg,why:m.why};setBgState();if(st&&st.phase==='lobby')renderLobby()}
     else if(m.t==='hint'){if(st&&st.q&&st.q.key===m.key){hintOn=true;$('hinttxt').textContent=m.text;$('hintbtn').hidden=true;sfxp('hint')}}
@@ -970,12 +999,12 @@ function show(id){
 }
 /* ---------- daily leaderboard ---------- */
 const hms=s=>{s=Math.max(0,Math.round(s));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')};
-let lbTab='ozu',LBD={ozu:null,oz:null},OZMINE=null,OZSTREAK=null;
+let lbTab='ozu',LBD={ozu:null,oz:null},OZMINE=null,OZSTREAK=null,CH=null,RIV=[];
 function paintBoard(){const d=LBD[lbTab];$('lbT1').setAttribute('aria-pressed',lbTab==='ozu');$('lbT2').setAttribute('aria-pressed',lbTab==='oz');
   if(!d){$('lbList').replaceChildren(el('p','muted','Couldn’t load the leaderboard.'));return}
   const mine=($('nick').value||'').trim();
-  $('lbList').replaceChildren(...(d.board.length?d.board.slice(0,20).map((b,i)=>{const row=el('div','pl'+(b.name===mine?' cur':'')+(i<3?' r'+(i+1):''));row.style.setProperty('--i',i);
-    const av=mkAv(b.name,!/\(guest\)\s*$/i.test(b.name));av.style.setProperty('--h',hue(b.name));row.append(el('span','rk',i+1),av,el('span',null,b.name),el('i',null,b.score.toFixed(2)+' pts'));return row}):[el('p','muted','No scores yet today. Be the first!')]))}
+  $('lbList').replaceChildren(...(d.board.length?d.board.slice(0,20).map((b,i)=>{const row=el('div','pl'+(b.name===mine?' cur':'')+(i<3?' r'+(i+1):'')+(RIV.includes(b.name)?' rv':''));row.style.setProperty('--i',i);
+    const av=mkAv(b.name,!/\(guest\)\s*$/i.test(b.name));av.style.setProperty('--h',hue(b.name));row.append(el('span','rk',i+1),av,rvName(b.name,mine),el('i',null,b.score.toFixed(2)+' pts'));return row}):[el('p','muted','No scores yet today. Be the first!')]))}
 $('lbT1').onclick=()=>{lbTab='ozu';paintBoard()};$('lbT2').onclick=()=>{lbTab='oz';paintBoard()};
 async function loadLb(){
   try{const tk=await getTok(),h=tk?{headers:{authorization:'Bearer '+tk}}:undefined,[r,r2]=await Promise.all([fetch(API+'/daily',h),fetch(API+'/ozdaily',h).catch(()=>null)]);if(!r.ok)throw new Error(r.status);
@@ -986,8 +1015,8 @@ async function loadLb(){
   catch(e){lbEnd=0;$('lbInfo').textContent='';$('dailyLeft').textContent='';LBD={ozu:null,oz:null};paintBoard()}
 }
 const paintStreak=()=>{const a=AUTH(),fmt=S=>S&&S.s>0?'🔥 '+S.s+'-day streak'+(S.b>S.s?' · best '+S.b:''):a&&a.user&&S?'Play today to start a streak':'';
-  $('dailyStreak').textContent=fmt(STREAK);$('ozStreak').textContent=fmt(OZSTREAK);const e=$('streakEnd'),t=kind==='ozdaily'?fmt(OZSTREAK):fmt(STREAK);e.textContent=t;e.hidden=!(daily()&&t)};
-const tickLb=s=>{lbSecs=s;$('lbInfo').textContent='new set in '+hms(s);const a=AUTH(),guest=NEEDLOGIN&&!(a&&a.user);
+  $('dailyStreak').textContent=fmt(STREAK);$('ozStreak').textContent=fmt(OZSTREAK);const e=$('streakEnd'),t=kind==='ozdaily'?fmt(OZSTREAK):fmt(STREAK);e.textContent=t;e.hidden=!(daily()&&t);paintCh()};
+const tickLb=s=>{lbSecs=s;paintWarn();$('lbInfo').textContent='new set in '+hms(s);const a=AUTH(),guest=NEEDLOGIN&&!(a&&a.user);
   $('dailyLeft').textContent=(MINE?'Played today: '+f2(MINE.score)+' pts · tap to see your answers · ':guest?'Guest score shows as (guest) · ':'')+'New set in '+hms(s);
   $('ozLeft').textContent=(OZMINE?'Played today: '+f2(OZMINE.score)+' pts · tap to see your answers · ':guest?'Guest score shows as (guest) · ':'')+'New set in '+hms(s)};
 setInterval(()=>{if(!lbEnd)return;const s=(lbEnd-Date.now())/1000;tickLb(s);if(s<-1){lbEnd=0;loadLb()}},1000);
@@ -1172,7 +1201,7 @@ function renderEnd(){
     if(list[0]&&((st.teams?((st.players.find(p=>p.id===me)||{}).lives>0):list[0].id===me)||list.length===1)){setTimeout(confetti,350);sfxp('win')}else if(!spec())sfxp('ok')}
   {const te=$('teamEnd');if(st.teams){const w=st.teams.A.lives>0?'A':'B';te.textContent='🏆 TEAM '+(w==='A'?'PINK':'CYAN')+' WINS';te.className='teamwin '+w;te.hidden=false}else te.hidden=true;
   $('sgEnd').textContent=st.sgBoard&&st.sgBoard.length?'🎯 Best predictors: '+st.sgBoard.map(x=>x.name+' '+x.pts).join(' · '):''}
-  $('shareCard').hidden=!daily()||spec();if(!daily()){$('shareImg').hidden=true;$('shareNote').textContent=''}
+  $('shareCard').hidden=!daily()||spec();$('chBtn').hidden=!daily()||spec();paintChRes();if(!daily()){$('shareImg').hidden=true;$('shareNote').textContent=''}
   $('finalNote').textContent=daily()?'Your score is on today’s leaderboard (your best score of the day counts).':'';fxClear();
   const votes=st.rematch||[],mineV=votes.includes(me),sp=spec();paintStreak();
   ozFinal();
@@ -1237,13 +1266,13 @@ async function openAdmin(){
     m.innerHTML=`<div class="admbox" role="dialog" aria-label="Scoring settings">
       <div class="admhead"><h2>Admin</h2><button class="btn" id="admClose" type="button">Close</button></div>
       <div class="admkey"><input id="admkey" type="text" name="ozu-adm-key" class="secret" placeholder="Admin code" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" value=""><input id="admname" type="text" placeholder="Your name (for the log)" maxlength="24" autocomplete="off" spellcheck="false"><button class="btn" id="admUnlock" type="button">Unlock</button><span class="admst" id="admSt"></span></div>
-      <div id="admBody" hidden><div class="admtabs" id="admtabs"><button type="button" data-t="sc" aria-pressed="true">Scoring</button><button type="button" data-t="maps" aria-pressed="false">Background maps</button><button type="button" data-t="clips" aria-pressed="false">Clips</button><button type="button" data-t="oz" aria-pressed="false">Ozillion</button><button type="button" data-t="rep" aria-pressed="false" id="repTab">Reports</button><button type="button" data-t="health" aria-pressed="false">Health</button><button type="button" data-t="log" aria-pressed="false">Audit log</button><button type="button" data-t="ann" aria-pressed="false">Announcement</button></div>
+      <div id="admBody" hidden><div class="admtabs" id="admtabs"><button type="button" data-t="sc" aria-pressed="true">Scoring</button><button type="button" data-t="maps" aria-pressed="false">Background maps</button><button type="button" data-t="clips" aria-pressed="false">Clips</button><button type="button" data-t="oz" aria-pressed="false">Ozillion</button><button type="button" data-t="rep" aria-pressed="false" id="repTab">Reports</button><button type="button" data-t="health" aria-pressed="false">Health</button><button type="button" data-t="log" aria-pressed="false">Audit log</button><button type="button" data-t="ann" aria-pressed="false">Announcement</button><button type="button" data-t="stats" aria-pressed="false">Stats</button></div>
       <div id="tab_sc"><p class="muted">Drag the handles on the graph: the height at 0 % is the weight, the two flat ends are “full points up to” and “zero points from”, the middle handle bends the curve. Hover for exact values.</p><div class="admgrid"><div>
         <div class="legend" id="legend"></div>
         <div class="chartwrap" id="cw"><svg id="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by relative error for AR, BPM, SR and PP"></svg><div class="tip" id="tip" hidden></div></div>
         <div id="admTable" hidden></div>
         <div class="row"><button class="btn" id="admTbl" type="button">Table view</button></div>
-      </div><div class="admctl" id="admctl"></div></div></div><div id="tab_maps" class="admp" hidden></div><div id="tab_clips" class="admp" hidden></div><div id="tab_oz" class="admp" hidden></div><div id="tab_health" class="admp" hidden></div><div id="tab_ann" class="admp" hidden></div><div id="tab_log" class="admp" hidden></div><div id="tab_rep" class="admp" hidden></div></div></div>`;
+      </div><div class="admctl" id="admctl"></div></div></div><div id="tab_maps" class="admp" hidden></div><div id="tab_clips" class="admp" hidden></div><div id="tab_oz" class="admp" hidden></div><div id="tab_health" class="admp" hidden></div><div id="tab_ann" class="admp" hidden></div><div id="tab_stats" class="admp" hidden></div><div id="tab_log" class="admp" hidden></div><div id="tab_rep" class="admp" hidden></div></div></div>`;
     $('admkey').value=aKey;$('admname').value=aName;
     $('admClose').onclick=closeAdmin;m.addEventListener('pointerdown',e=>{if(e.target===m)closeAdmin()});
     $('admTbl').onclick=()=>{tableOn=!tableOn;$('admTbl').textContent=tableOn?'Graph view':'Table view';$('cw').hidden=tableOn;$('legend').hidden=tableOn;$('admTable').hidden=!tableOn;drawTable()};
@@ -1325,8 +1354,8 @@ const isOz=()=>!!(st&&st.cfg&&st.cfg.content==='oz');
 const OZCOL=['#7bd66b','#4fa8ff','#ffc23d','#ff4d8d','#c070ff'],OZSTAR=[1,2.5,4.5,6.5,8.5];
 const OZFL=['Doo doo. Everybody says it.','Those who know… know.','Ball knowledge. Respect.','727 WYSI. Rare air.','OZILLION! One in a million.'];
 const OZAMB=['approach circles shrink slowly here','sliders get longer below','spinners spin down here','nobody FCs below this line','the end of the beatmap'];
-let fxT=[];
-function fxClear(){fxT.forEach(clearTimeout);fxT=[];const f=$('ozfx');if(!f)return;f.hidden=true;f.replaceChildren();f.className='';document.body.classList.remove('pshake')}
+let fxT=[],fxRaf=0;
+function fxClear(){fxT.forEach(clearTimeout);fxT=[];cancelAnimationFrame(fxRaf);const f=$('ozfx');if(!f)return;f.hidden=true;f.replaceChildren();f.className='';document.body.classList.remove('pshake')}
 function ozDecor(host,n,seed){let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
   for(let k=0;k<n;k++){const d=el('i','dc dc'+(k%4)),sz=16+r()*46;d.style.cssText='left:'+(r()*94)+'%;top:'+(r()*88)+'%;--s:'+sz+'px;--c:'+OZCOL[Math.floor(r()*5)]+';--d:'+(r()*4)+'s';if(k%4===0)d.dataset.n=1+Math.floor(r()*9);host.append(d)}}
 const shareTxt=s=>s==null?'':(s<0.01?'under 1%':Math.round(s*100)+'%')+' of this list';   // why the tier: how big a part of the question’s answers this one is
@@ -1334,17 +1363,18 @@ function ozDive(o){
   fxClear();if(RMf())return;const f=$('ozfx'),t=o.hit?o.tier:0,K=o.fast?.75:1,at=(ms,fn)=>fxT.push(setTimeout(fn,ms*K));
   f.hidden=false;f.className=o.hit?'':'x';
   const world=el('div','dwrap');
-  OZN.forEach((n,i)=>{const b=el('div','dband d'+i),l=el('div','dline');l.style.setProperty('--c',OZCOL[i]);l.append(el('span',null,n+' · '+OZP[i]));b.append(el('div','damb','— '+OZAMB[i]),l);ozDecor(b,9,i+3);world.append(b)});
+  OZN.forEach((n,i)=>{const b=el('div','dband d'+i),l=el('div','dline');l.style.setProperty('--c',OZCOL[i]);l.append(el('span',null,n+' · '+OZP[i]));b.append(el('div','damb','— '+OZAMB[i]),l);ozDecor(b,6,i+3);world.append(b)});
   const cur=el('div','dcur');cur.append(el('i','tr'),el('i','tr'),el('i','tr'),el('i','tr'),el('b'));
   const tag=el('div','dtag');tag.append(el('span',null,String(o.guess||o.name||'…').slice(0,28)),el('i',null,'▼'));
   const main=el('div','fxmain'),who=el('div','fxwho',o.who||''),tier=el('div','fxtier'),ans=el('div','fxans'),pts=el('div','fxpts'),desc=el('div','fxdesc');main.append(who,tier,ans,pts,desc);
   const go=el('button','fxgo','DESCEND ▼');go.type='button';go.hidden=true;go.onclick=e=>{e.stopPropagation();fxClear()};
-  const dig=el('div','fxdig','Falling');dig.append(el('i',null,'...'));
-  f.append(world,el('div','dcrt'),cur,tag,main,dig,go,el('div','fxskip','click to skip'));f.onclick=fxClear;
-  const col=OZCOL[t],goto=i=>{world.style.transform='translateY('+(-i*20)+'%)';cur.style.setProperty('--oc',OZCOL[i])};
+  const dig=el('div','fxdig','Falling');dig.append(el('i',null,'...'));const stream=el('div','dstream');
+  f.append(world,stream,el('div','dcrt'),cur,tag,main,dig,go,el('div','fxskip','click to skip'));f.onclick=fxClear;
+  const col=OZCOL[t];
   const END=[900,1200,1500,2000,3400];
   const finish=()=>{
-    dig.style.opacity=0;cur.classList.add('land');tag.classList.add('land');who.classList.add('in');
+    cancelAnimationFrame(fxRaf);stream.style.opacity=0;dig.style.opacity=0;cur.classList.add('land');tag.classList.add('land');who.classList.add('in');
+    cur.animate([{transform:'scale(1)'},{transform:'scale(1.45,.62)',offset:.28},{transform:'scale(.92,1.14)',offset:.6},{transform:'scale(1)'}],{duration:480,easing:'ease-out'});
     if(!o.hit){sfxp('miss');ans.textContent=o.guess?'“'+o.guess+'”':'No answer';tier.textContent='MISS';tier.style.color='#ff6b7a';pts.textContent='0 PTS';desc.textContent=o.guess?'Not on the list.':'The cursor drifted away.';
       requestAnimationFrame(()=>[tier,ans,pts,desc].forEach(x=>x.classList.add('in')));if(o.fast)fxT.push(setTimeout(fxClear,1600));else{go.hidden=false;try{go.focus({preventScroll:true})}catch(e){}}return}
     main.style.setProperty('--tc',col);tier.textContent=OZN[t].toUpperCase();tier.style.color=col;ans.textContent='“'+(o.name||o.guess)+'”';
@@ -1360,9 +1390,20 @@ function ozDive(o){
       confetti()}
     fxT.push(setTimeout(()=>document.body.classList.remove('pshake'),1700));
     if(o.fast)fxT.push(setTimeout(fxClear,END[t]*K+400));else go.hidden=false;try{go.focus({preventScroll:true})}catch(e){}};
-  sfxp('dive');goto(0);let ms=500;
-  for(let i=1;i<=t;i++){const j=i;ms+=[0,650,750,950,1250][i];at(ms,()=>{goto(j);sfxp('layer',{i:j});if(j>=3)sfxp('rumble');dig.firstChild.textContent=['',' Going deeper','',' Deeper still','...?!'][j>3?3:j]||' Going deeper'})}
-  ms+=[500,550,700,950,1500][t];at(ms,finish);
+  // one continuous fall: the world slides up under the cursor with a single smooth curve (slow start, fast middle, long soft landing),
+  // and each layer line sets off its sound and a pulse as it passes. (Before, every layer was a separate stop-and-go slide.)
+  sfxp('dive');const DROP=420,FALL=[0,1250,2000,2800,4000][t];
+  cur.animate([{transform:'translateY(-30vh) scale(.5)',opacity:0},{transform:'none',opacity:1}],{duration:DROP*K,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'});
+  cur.style.setProperty('--oc',OZCOL[0]);
+  if(t>0){world.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,'+(-t*20)+'%,0)'}],{duration:FALL*K,delay:DROP*K*.8,easing:'cubic-bezier(.62,0,.14,1)',fill:'forwards'});
+    let lastJ=0,lastP=0,lastT=performance.now();
+    const cue=j=>{sfxp('layer',{i:j});if(j>=3)sfxp('rumble');cur.style.setProperty('--oc',OZCOL[j]);dig.firstChild.textContent=['',' Going deeper','',' Deeper still','...?!'][j>3?3:j]||' Going deeper';
+      const r=el('i','dpulse');r.style.setProperty('--c',OZCOL[j]);f.append(r);fxT.push(setTimeout(()=>r.remove(),900))};
+    const loop=()=>{fxRaf=requestAnimationFrame(loop);const wr=world.getBoundingClientRect(),fr=f.getBoundingClientRect(),pr=Math.max(0,(fr.top-wr.top)/Math.max(1,fr.height)),now=performance.now();
+      while(lastJ<t&&pr>=lastJ+1-.1)cue(++lastJ);
+      stream.style.opacity=Math.min(.55,Math.abs(pr-lastP)/Math.max(1,now-lastT)*1000*.5);lastP=pr;lastT=now};
+    fxRaf=requestAnimationFrame(loop)}
+  at(t?DROP*.8+FALL+90:DROP+260,finish);
 }
 
 /* ---------- the scene behind an Ozillion round: the same descent, the camera sinks one step per question ---------- */
@@ -1603,9 +1644,55 @@ async function shareCard(){if(!st)return;const c=drawShare(shareData()),url=c.to
   try{const f=new File([blob],'ozu-daily.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){}
   const a=document.createElement('a');a.href=url;a.download='ozu-daily.png';a.click();note.textContent='Saved as ozu-daily.png.'}
 
+/* ---------- challenge links, rivals, streak reminder, page statistics ---------- */
+const b64j=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64j=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(String(t).replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
+const romeOf=t=>{try{return new Date(t).toLocaleDateString('sv',{timeZone:'Europe/Rome'})}catch(e){return ''}};
+// anonymous statistics: one "visit" per tab session (a random id kept in this browser, no name, no account) and which parts of the game get opened
+function xEv(o){if(API.includes('YOURNAME'))return;try{const s=JSON.stringify(o);if(navigator.sendBeacon)navigator.sendBeacon(API+'/ev',s);else fetch(API+'/ev',{method:'POST',body:s,keepalive:true,mode:'no-cors'})}catch(e){}}
+(()=>{try{if(sessionStorage.getItem('ozu:v'))return;sessionStorage.setItem('ozu:v','1')}catch(e){}let c=lsGet('ozu:cid','');if(!c){c=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join('');lsSet('ozu:cid',c)}xEv({t:'visit',cid:c})})();
+try{RIV=JSON.parse(lsGet('ozu:rivals','[]'))||[]}catch(e){RIV=[]}
+const saveRiv=()=>lsSet('ozu:rivals',JSON.stringify(RIV.slice(0,30)));
+function togRiv(n){RIV=RIV.includes(n)?RIV.filter(x=>x!==n):[n,...RIV].slice(0,30);saveRiv();paintBoard();paintCh()}
+function rvName(n,mine){const s=el('span',null,n);if(n!==mine&&!/\(guest\)\s*$/i.test(n)){const on=RIV.includes(n),b=el('button','rvb'+(on?' on':''),'⚔');b.type='button';b.title=on?'Remove rival':'Add as rival';b.setAttribute('aria-pressed',on);b.onclick=e=>{e.stopPropagation();togRiv(n)};s.append(' ',b)}return s}
+// an incoming challenge (?ch=...): the banner stays until it is played, dismissed, or the day's questions have changed
+try{const t=new URLSearchParams(location.search).get('ch');
+  if(t){const o=unb64j(t);if(o&&Number.isFinite(+o.s)&&(o.k==='oz'||o.k==='ozu')){CH={k:o.k,s:+o.s,n:String(o.n||'Someone').slice(0,20),t:+o.t||0};lsSet('ozu:ch',JSON.stringify(CH));xEv({t:'page',k:'chlink'})}}
+  else{const o=JSON.parse(lsGet('ozu:ch','null'));if(o&&o.k)CH=o}}catch(e){}
+const chLive=()=>!!CH&&!CH.done&&(!CH.t||romeOf(CH.t)===romeOf(Date.now()));
+function paintCh(){const b=$('chBan');if(!b)return;b.replaceChildren();
+  const dismiss=()=>{const x=el('button','btn sm','×');x.type='button';x.title='Dismiss';x.setAttribute('aria-label','Dismiss');x.onclick=()=>{CH.done=1;lsSet('ozu:ch',JSON.stringify(CH));paintCh()};return x};
+  if(chLive()){const oz=CH.k==='oz',mine=oz?OZMINE:MINE;
+    b.append(el('span',null,'⚔'),el('b',null,CH.n),el('span','sp',' scored '+f2(CH.s)+' on today’s '+(oz?'Daily Ozillion':'Daily ozu')+(mine?'. You got '+f2(mine.score)+(mine.score>CH.s?': you win!':mine.score===CH.s?': a tie!':': so close, try the other daily.'):'. Can you beat it?')));
+    if(!mine){const go=el('button','btn go sm','Play it');go.type='button';go.onclick=()=>$(oz?'ozdaily':'daily').click();b.append(go)}
+    if(!RIV.includes(CH.n)){const ar=el('button','btn sm','Add as rival');ar.type='button';ar.onclick=()=>togRiv(CH.n);b.append(ar)}
+    b.append(dismiss());b.hidden=false}
+  else if(CH&&!CH.done&&CH.t){b.append(el('span','sp','This challenge was for another day’s questions, so it can’t be compared any more.'),dismiss());b.hidden=false}
+  else b.hidden=true;
+  paintWarn();paintBadge()}
+// the streak reminder: shown while a streak is alive and today's daily is still unplayed (amber, red under 4 hours)
+function paintWarn(){const w=$('warnBar');if(!w)return;const need=[];   // (a streak only comes back from the server for a logged-in player)
+  if(STREAK&&STREAK.s>0&&!MINE)need.push(['Daily ozu',STREAK.s]);if(OZSTREAK&&OZSTREAK.s>0&&!OZMINE)need.push(['Daily Ozillion',OZSTREAK.s]);
+  if(!need.length||!lbEnd){w.hidden=true;return}
+  const s=Math.max(0,(lbEnd-Date.now())/1000);w.hidden=false;w.className='warnbar'+(s<4*3600?' hot':'');
+  w.textContent='🔥 Your '+need.map(([n,k])=>k+'-day '+n+' streak').join(' and ')+(need.length>1?' end':' ends')+' in '+hms(s)+'. Play today’s '+(need.length>1?'dailies':need[0][0])+' to keep '+(need.length>1?'them':'it')+'.'}
+function paintBadge(){const b=$('sbadge');if(!b)return;const n=Math.max(STREAK?STREAK.s:0,OZSTREAK?OZSTREAK.s:0);b.hidden=!n;b.textContent='🔥 '+n;b.title='Your daily streak: '+n+' day'+(n===1?'':'s')}
+function paintChRes(){const e=$('chRes');if(!e)return;e.textContent='';if(!daily()||!st||st.phase!=='end')return;
+  const m=st.players.find(p=>p.id===me);if(!m)return;const oz=kind==='ozdaily',parts=[];
+  if(chLive()&&(CH.k==='oz')===oz){const d=Math.round((m.score-CH.s)*100)/100;parts.push(d>0?'⚔ You beat '+CH.n+' by '+f2(d)+'!':d===0?'⚔ A tie with '+CH.n+'.':'⚔ '+CH.n+' is ahead by '+f2(-d)+'.')}
+  const bd=((oz?LBD.oz:LBD.ozu)||{}).board||[],rv=bd.filter(b=>RIV.includes(b.name)&&b.name!==m.name);
+  if(rv.length)parts.push('Rivals today: '+rv.map(b=>b.name+' '+f2(b.score)+(m.score>b.score?' (you lead)':' (+'+f2(b.score-m.score)+')')).join(' · '));
+  e.textContent=parts.join('   ')}
+async function makeChallenge(){if(!st)return;const d=shareData(),m=st.players.find(p=>p.id===me)||{},note=$('shareNote'),
+    url=API+'/c/'+b64j({k:d.oz?'oz':'ozu',s:Math.round(d.score*100)/100,n:m.name||$('nick').value||'Player',t:Date.now()}),
+    txt='Beat my '+f2(d.score)+' on today’s '+(d.oz?'Daily Ozillion':'Daily ozu')+'! '+url;xEv({t:'page',k:'chmake'});
+  try{if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);note.textContent='Link copied! Paste it in Discord or anywhere: friends see your score and can try to beat it.'}catch(e){note.textContent='Copy this and send it: '+txt}}
+paintCh();
+
 /* ---------- buttons ---------- */
-$('hlsolo').onclick=openHL;$('sortsolo').onclick=openSort;$('profbtn').onclick=openProf;
-['hlBack','sortBack','profBack'].forEach(id=>$(id).onclick=()=>show('menu'));$('shareCard').onclick=shareCard;
+$('hlsolo').onclick=()=>{xEv({t:'page',k:'hl'});openHL()};$('sortsolo').onclick=()=>{xEv({t:'page',k:'sort'});openSort()};$('profbtn').onclick=()=>{xEv({t:'page',k:'profile'});openProf()};
+['hlBack','sortBack','profBack'].forEach(id=>$(id).onclick=()=>show('menu'));$('shareCard').onclick=()=>{xEv({t:'page',k:'share'});shareCard()};$('chBtn').onclick=makeChallenge;
 
 /* ---------- admin: map pool + Ozillion tabs (the Scoring tab is above) ---------- */
 async function adm(path,body){aKey=($('admkey')&&$('admkey').value)||aKey;
@@ -1617,11 +1704,26 @@ const readJson=inp=>new Promise((res,rej)=>{const f=inp.files[0];if(!f)return re
 const inited={};
 async function repBadge(){try{const d=await adm('/admin/oz/overview'),b=$('repTab');if(b)b.textContent='Reports'+(d.reports?' ('+d.reports+')':'')}catch(e){}}
 function admTabs(){
-  const bar=$('admtabs'),T={sc:$('tab_sc'),maps:$('tab_maps'),clips:$('tab_clips'),oz:$('tab_oz'),rep:$('tab_rep'),health:$('tab_health'),log:$('tab_log'),ann:$('tab_ann')};
+  const bar=$('admtabs'),T={sc:$('tab_sc'),maps:$('tab_maps'),clips:$('tab_clips'),oz:$('tab_oz'),rep:$('tab_rep'),health:$('tab_health'),log:$('tab_log'),ann:$('tab_ann'),stats:$('tab_stats')};
   bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    for(const k in T)T[k].hidden=k!==b.dataset.t;if((b.dataset.t==='maps'||b.dataset.t==='clips')&&!inited[b.dataset.t]){inited[b.dataset.t]=1;initPool(b.dataset.t)}if((b.dataset.t==='oz'||b.dataset.t==='rep')&&!inited.oz){inited.oz=1;initOz()}if(b.dataset.t==='health'&&!inited.health){inited.health=1;initHealth()}if(b.dataset.t==='log')initLog();if(b.dataset.t==='ann')initAnn()})}
+    for(const k in T)T[k].hidden=k!==b.dataset.t;if((b.dataset.t==='maps'||b.dataset.t==='clips')&&!inited[b.dataset.t]){inited[b.dataset.t]=1;initPool(b.dataset.t)}if((b.dataset.t==='oz'||b.dataset.t==='rep')&&!inited.oz){inited.oz=1;initOz()}if(b.dataset.t==='health'&&!inited.health){inited.health=1;initHealth()}if(b.dataset.t==='log')initLog();if(b.dataset.t==='ann')initAnn();if(b.dataset.t==='stats')initStats()})}
 
 /* ----- audit log: who changed what, and the aliases the server added by itself (undoable) ----- */
+/* ----- statistics: what the server counted (anonymous counters per day, sent in batches) ----- */
+async function initStats(){const box=$('tab_stats');box.replaceChildren(el('p','muted','Loading…'));
+  try{const d=await adm('/admin/stats'),days=(d.days||[]).sort((a,b)=>a.day<b.day?1:-1).slice(0,14);
+    if(!days.length){box.replaceChildren(el('p','muted','Nothing counted yet. The counters start with the newest server version, and are sent in batches, so give it a minute after somebody plays.'));return}
+    const C=(x,k)=>(x.c||{})[k]||0,sum=k=>days.reduce((p,x)=>p+C(x,k),0),pct=(a,b)=>b?Math.round(100*a/b)+'%':'–',num=n=>n.toLocaleString();
+    const tbl=(head,rows)=>{const t=el('table','stt'),h=el('tr');head.forEach(x=>h.append(el('th',null,x)));t.append(h);rows.forEach(r=>{const tr=el('tr');r.forEach(c=>{const td=el('td');if(c instanceof Node)td.append(c);else td.textContent=c;tr.append(td)});t.append(tr)});return t};
+    const starts=x=>Object.keys(x.c||{}).filter(k=>k.startsWith('start.')).reduce((p,k)=>p+x.c[k],0),fins=x=>Object.keys(x.c||{}).filter(k=>k.startsWith('finish.')).reduce((p,k)=>p+x.c[k],0);
+    box.replaceChildren(el('h3',null,'Per day (UTC)'),tbl(['Day','Visitors','Games started','Finished','Finish rate','Multiplayer','Higher/Lower','Sort','Flagged'],days.map(x=>[x.day,num(x.visitors),num(starts(x)),num(fins(x)),pct(fins(x),starts(x)),num(C(x,'multi')),num(C(x,'start.hl')),num(C(x,'start.sort')),num(C(x,'susp.fast')+C(x,'susp.score'))])));
+    const kinds=[['daily','Daily ozu'],['ozdaily','Daily Ozillion'],['classic','Clips'],['ozsolo','Ozillion solo'],['oz','Ozillion lobby'],['blur','Cover blur'],['bg','Backgrounds'],['mixed','Mixed'],['bomb','Bomb'],['duel','Duel'],['hl','Higher / Lower'],['sort','Sort']],mx=Math.max(1,...kinds.map(([k])=>sum('start.'+k))),solo=k=>k==='hl'||k==='sort';
+    box.append(el('h3',null,'Which modes get played (last '+days.length+' days)'),tbl(['Mode','Started','Finished','Finish rate'],kinds.filter(([k])=>sum('start.'+k)).sort((a,b)=>sum('start.'+b[0])-sum('start.'+a[0])).map(([k,n])=>{const bar=el('span'),b=el('i','bar');b.style.width=Math.max(2,Math.round(120*sum('start.'+k)/mx))+'px';bar.append(b,String(num(sum('start.'+k))));return[n,bar,solo(k)?'–':num(sum('finish.'+k)),solo(k)?'–':pct(sum('finish.'+k),sum('start.'+k))]})));
+    const has=k=>days.some(x=>Object.keys(x.c||{}).some(c=>c.startsWith('quit.'+k+'.'))),
+      qrows=kinds.filter(([k])=>has(k)).map(([k,n])=>{const rs=[];let tot=0;for(let r=1;r<=20;r++){const v=sum('quit.'+k+'.r'+r);if(v){rs.push('R'+r+' '+v);tot+=v}}return[n,rs.join(' · '),pct(tot,sum('start.'+k))]});
+    box.append(el('h3',null,'Where people leave mid-game'),qrows.length?tbl(['Mode','Left during round …','Share of games started'],qrows):el('p','muted','Nobody left a game early yet.'));
+    box.append(el('h3',null,'Features opened'),tbl(['What','Times'],[['Profile','page.profile'],['Higher / Lower menu','page.hl'],['Sort menu','page.sort'],['Share card','page.share'],['Challenge links made','page.chmake'],['Challenge links opened','challenge.open'],['Challenge links played from','page.chlink'],['Guesses refused as too fast','susp.fast'],['Daily scores cut (impossible)','susp.score']].map(([n,k])=>[n,num(sum(k))])),el('p','muted','Visitors are counted from a random id stored in the visitor’s browser, with no name or account. Counters reach the server in batches, so the newest minutes can be missing.'))}
+  catch(e){box.replaceChildren(el('p','bad',e.message))}}
 /* ----- live announcement: a bar above the navbar for everybody, closable, gone by itself after the chosen time ----- */
 async function initAnn(){const box=$('tab_ann');box.replaceChildren();
   const cur=el('div','stat'),ta=el('textarea'),cnt=el('small','muted'),dur=el('select'),sty=el('select'),pub=el('button','btn go','Publish'),clr=el('button','btn','Remove the current one'),pv=el('div','annbar info'),say2=el('div','stat');
