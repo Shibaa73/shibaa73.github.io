@@ -1057,9 +1057,10 @@ function renderLobby(){
   $('start').hidden=!host;const need=!s&&(bomb||duel)&&st.players.length<2;$('start').disabled=need||(noBg&&c.content==='bg');
   $('hint').textContent=host?(need?(duel?'A duel needs at least 2 players.':'Bomb mode needs at least 2 players.'):(s?'Pick your settings, then start.':'Share the code or invite link, then start.')):'Waiting for the host to start…';
   if(s&&host&&c.mode==='bomb'){$('c_mode').value='classic';push()}
-  if(!s&&host&&c.mode==='classic')push();   // lobbies start as a duel   // solo is classic only
+  if(!s&&!daily()&&host&&c.mode==='classic')push();   // lobbies start as a duel   // solo is classic only
 }
-function push(){const fields=Object.fromEntries(ALL.map(k=>[k,$('c_'+k).checked]));
+function push(){if(daily())return;   // the daily's settings are fixed by the server (a lobby "start as a duel" push here turned the Daily into a duel with Lock buttons)
+  const fields=Object.fromEntries(ALL.map(k=>[k,$('c_'+k).checked]));
   tx({t:'settings',cfg:{mode:solo()?'classic':$('c_mode').value,content:kind==='bgsolo'||kind==='blursolo'?'bg':kind==='ozsolo'?'oz':kind==='solo'?'clips':$('c_content').value,tier:$('c_tier').value,time:$('c_time').value,rounds:$('c_rounds').value,lives:$('c_lives').value,teams:$('c_teams').checked,waitFirst:$('c_wait').checked,clipLen:$('c_clip').value,hints:$('c_hints').checked,fields}})}
 function draftNow(){if(!st||st.cfg.mode!=='classic'||st.phase!=='round'||sent||!ws||ws.readyState!==1)return;
   tx({t:'draft',v:Object.fromEntries(st.q.fields.map(k=>[k,($('g_'+k)||{}).value||'']))})}
