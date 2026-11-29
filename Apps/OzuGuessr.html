@@ -330,6 +330,13 @@ body.ingame .wrap{max-width:1120px}
 .warnbar{border-color:rgba(255,179,71,.45);background:rgba(255,179,71,.09);color:#ffd9a0}.warnbar.hot{border-color:#ff8a5c;background:rgba(255,106,60,.14);color:#ffcbb5}
 .sbadge{display:inline-flex;align-items:center;margin-left:10px;padding:2px 10px;border-radius:999px;font:600 .85rem 'Fredoka',sans-serif;color:#ffb347;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.4);vertical-align:middle}.sbadge[hidden]{display:none}
 .rvb{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.9rem;padding:0 4px;opacity:.4}.rvb:hover,.rvb.on{opacity:1;color:#ffb347}.pl.rv{box-shadow:inset 3px 0 0 #ffb347}
+.nmBack{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.8);backdrop-filter:blur(4px);animation:fade .2s ease both}.nmBack[hidden]{display:none}
+.nmBox{width:min(440px,100%);background:var(--panel-2,#121a40);color:var(--text,#e8eeff);border:2px solid #4fd8ff;box-shadow:0 0 0 6px rgba(79,216,255,.14),0 24px 70px rgba(0,0,0,.6);padding:26px 24px 20px;clip-path:var(--notch);animation:nmIn .3s cubic-bezier(.2,1.2,.4,1) both}
+.nmBox h2{margin:0 0 6px;font:600 1.45rem 'Fredoka',sans-serif}.nmBox p{margin:0 0 14px;color:var(--muted);line-height:1.5;font-size:.95rem}
+.nmBox input{width:100%;box-sizing:border-box;font:600 1.15rem 'Inter',sans-serif;padding:14px;background:rgba(5,14,30,.9);border:2px solid #35c6e8;color:#e9fbff;border-radius:0}.nmBox input:focus{outline:none;box-shadow:0 0 0 4px rgba(53,198,232,.3)}
+.nmBox .nmerr{min-height:1.3em;margin:6px 0 4px;color:#ff8a9a;font-size:.88rem}
+.nmBox .nmrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.nmBox .nmrow .btn{margin:0;flex:1 1 150px}.nmBox .nmx{margin-top:12px;font-size:.82rem;color:var(--muted)}
+@keyframes nmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.nmBox{animation:none}}
 .stt{width:100%;border-collapse:collapse;font-size:.86rem}.stt th,.stt td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--border)}.stt th:first-child,.stt td:first-child{text-align:left}.stt th{color:var(--muted);font-weight:600}.stt .bar{display:inline-block;height:8px;background:var(--teal);vertical-align:middle;margin-right:6px}
 .badge.spec{--c:#7cc7ff}
 .hintrow{display:flex;align-items:center;gap:12px;margin:2px 0 8px;min-height:38px}.hintrow[hidden]{display:none}
@@ -858,6 +865,13 @@ body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #ga
 </div>
 <div id="pingdot" hidden></div>
 <div id="ozbar" hidden></div>
+<div class="nmBack" id="nmBack" hidden><div class="nmBox" role="dialog" aria-modal="true" aria-labelledby="nmT">
+  <h2 id="nmT">Pick a name to play</h2>
+  <p>It shows next to your score for other players and on the leaderboard. No account needed, and you can change it any time.</p>
+  <input id="nmIn" maxlength="20" autocomplete="off" placeholder="Your name" aria-label="Your name"><div class="nmerr" id="nmErr" role="alert"></div>
+  <div class="nmrow"><button type="button" class="btn go" id="nmGo">Let’s play</button><button type="button" class="btn" id="nmGuest">Play as a guest</button></div>
+  <div class="nmx">Have an account? Use the LOG IN button at the top right to keep your streak and stats.</div>
+</div></div>
 <div id="ozfx" hidden></div>
 <audio id="pa" preload="auto"></audio>
 <div id="adm" hidden></div>
@@ -966,7 +980,7 @@ const pdot=p=>{const ms=p.id===me&&myPing!=null?myPing:p.ms,d=el('b','pd l'+pbuc
 function paintPing(){const e=$('pingdot');if(!e)return;if(!ws||myPing==null){e.hidden=true;return}e.hidden=false;e.className='l'+pbucket(myPing);e.textContent=Math.round(myPing)+' ms';e.title='Your connection to the game server. If this is red, the lag is yours.'}
 function connect(c,create){
   if(API.includes('YOURNAME'))return status('Not connected yet: paste your server URL into API in this page’s script.');
-  const name=$('nick').value.trim()||(solo()?'Player':'');if(!name){kind=null;return status('Type a name first.')}
+  const name=$('nick').value.trim()||(solo()?'Player':'');if(!name){const k0=kind;kind=null;return askName(()=>{kind=k0;connect(c,create)})}
   try{localStorage.setItem('ozu:nick',name)}catch(e){}
   idleClosed=false;$('again').disabled=false;err('');svErr='';status('Connecting…');code=c;ws=new WebSocket(API.replace(/^http/,'ws')+'/lobby/'+c);
   ws.onopen=async()=>{const token=await getTok();tx({t:'join',name,create,daily:daily(),kind:kind==='bgsolo'?'bg':kind==='ozsolo'||kind==='ozdaily'?'oz':undefined,token});clearInterval(pingT);myPing=null;lastPB=null;const pg=()=>{if(ws&&ws.readyState===1){pingAt=performance.now();ws.send('ping')}};   /* the plain word is answered by the server runtime without waking the game object */setTimeout(pg,600);pingT=setInterval(pg,3000)};
@@ -1223,7 +1237,7 @@ setInterval(()=>{if(!st||!st.q||$('game').hidden)return;const q=st.q,reveal=st.p
 async function makeLobby(k){
   if(k==='daily'||k==='ozdaily'){const M=k==='daily'?MINE:OZMINE;
     if(M){status('');return showResume(k==='daily'?'ozu':'oz')}
-    if(!$('nick').value.trim())return status('Type a name first: it shows on the leaderboard.')}
+    if(!$('nick').value.trim())return askName(()=>makeLobby(k))}
   $('rs').hidden=true;
   try{if(API.includes('YOURNAME'))return connect('XXXXX');
     const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',rnd=crypto.getRandomValues(new Uint8Array(5)),codeNew=[...rnd].map(n=>A[n%32]).join('');   // no round trip to the server just to get a code
@@ -1691,6 +1705,14 @@ async function makeChallenge(){if(!st)return;const d=shareData(),m=st.players.fi
   try{await navigator.clipboard.writeText(txt);note.textContent='Link copied! Paste it in Discord or anywhere: friends see your score and can try to beat it.'}catch(e){note.textContent='Copy this and send it: '+txt}}
 paintCh();
 
+// the "pick a name" window: shown whenever somebody tries to play without a name, so nobody is left staring at a small grey line
+let nmNext=null;
+function askName(next){const b=$('nmBack'),inp=$('nmIn'),guest='Guest'+(1000+Math.floor(Math.random()*9000));nmNext=next;$('nmErr').textContent='';inp.value='';$('nmGuest').textContent='Play as '+guest;$('nmGuest').dataset.n=guest;b.hidden=false;status('');setTimeout(()=>{try{inp.focus()}catch(e){}},30)}
+function nmDone(name){name=String(name||'').replace(/[\u0000-\u001f\u007f]/g,'').replace(/\s+/g,' ').trim().slice(0,20);if(!name){$('nmErr').textContent='Type a name first, or pick “Play as a guest”.';$('nmIn').focus();return}
+  $('nick').value=name;try{localStorage.setItem('ozu:nick',name)}catch(e){}$('nmBack').hidden=true;const f=nmNext;nmNext=null;if(f)f()}
+$('nmGo').onclick=()=>nmDone($('nmIn').value);$('nmGuest').onclick=()=>nmDone($('nmGuest').dataset.n);
+$('nmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nmDone($('nmIn').value)}});
+$('nmBack').addEventListener('keydown',e=>{if(e.key==='Escape'){$('nmBack').hidden=true;nmNext=null}});$('nmBack').addEventListener('click',e=>{if(e.target===$('nmBack')){$('nmBack').hidden=true;nmNext=null}});
 /* ---------- buttons ---------- */
 $('hlsolo').onclick=()=>{xEv({t:'page',k:'hl'});openHL()};$('sortsolo').onclick=()=>{xEv({t:'page',k:'sort'});openSort()};$('profbtn').onclick=()=>{xEv({t:'page',k:'profile'});openProf()};
 ['hlBack','sortBack','profBack'].forEach(id=>$(id).onclick=()=>show('menu'));$('shareCard').onclick=()=>{xEv({t:'page',k:'share'});shareCard()};$('chBtn').onclick=makeChallenge;
