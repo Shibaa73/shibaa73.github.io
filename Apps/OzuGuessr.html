@@ -707,7 +707,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .ptile small{color:var(--muted)}.ptile b{font-size:1.3rem}.ptile span{color:var(--muted);font-size:.85rem}
 .tbar{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;margin:4px 0}.tbar .bar{background:rgba(255,255,255,.08);height:14px}.tbar .bar i{display:block;height:100%}
 @media(max-width:560px){.hlrow{grid-template-columns:1fr}.hlvs{display:none}.sitem{grid-template-columns:auto 70px 1fr}.sitem .himg{width:70px}.sctl{grid-column:1/-1;justify-content:flex-end}.tbar{grid-template-columns:100px 1fr 30px}}
-body.sorting #game{margin-bottom:12px}body.sorting #game .ghead,body.sorting #game .gright,body.sorting #game #ozq,body.sorting #game #wait,body.sorting #game #blurInfo{display:none}
+body.sorting #game{margin-bottom:12px}@media(max-width:560px){#lobby label[id^=l_]{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:1 1 100%}#lobby label[id^=l_] select,#lobby label[id^=l_] input{width:100%;min-width:0;box-sizing:border-box}#lobby .row{gap:10px}.bzrow{flex-wrap:wrap}.bzin{flex:1 1 100%}}
+.invp{margin:12px 0;padding:10px 12px;border:1px solid var(--border);background:var(--panel-2)}.invp h3{margin:0 0 8px}.rfl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.rfc{display:inline-flex}.rfc .btn.on{color:#f0b94a}.rpw{overflow-x:auto;margin:10px 0}.rpw td.bz{color:#8fd19e;font-weight:700}.drc{margin:12px 0}.drg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.drt{border:1px solid var(--border);background:var(--panel-2);padding:12px;display:grid;gap:4px}.drt b{font-size:1.5rem;overflow-wrap:anywhere}.drt span{color:var(--muted);font-size:.85rem}.bzhud{display:flex;gap:18px;align-items:center;font-size:1.1rem;flex-wrap:wrap}.bzhud b{font-size:1.5rem}.bzhud b.hot{color:#ff6b8b}.bzhud .pill.hot{background:#f0b94a;color:#000}.bzbar{height:8px;background:rgba(255,255,255,.1);margin:8px 0}.bzbar i{display:block;height:100%;background:var(--t1);transition:width .1s linear}.bzq{font-size:1.15rem;font-weight:700;margin:8px 0}.bzrow{display:flex;gap:8px}.bzin{position:relative;flex:1}.bzin input{width:100%;font-size:1rem}.bzfb{min-height:1.5em;color:var(--muted)}.bzfb.ok{color:#8fd19e}.bzfb.bad{color:#ff8fa8}body.sorting #game .ghead,body.sorting #game .gright,body.sorting #game #ozq,body.sorting #game #wait,body.sorting #game #blurInfo{display:none}
 body.sorting #game .gcols{grid-template-columns:1fr}.sitem .btn.on{background:var(--panel-3)}
 body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #game .clip{width:min(100%,340px)}
 </style>
@@ -765,6 +766,10 @@ body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #ga
         <b><svg viewBox="0 0 24 24"><path d="M7 15l5-6 5 6M7 20h10"/></svg>Higher / Lower</b>
         <span>Which map has more plays? Build a streak.</span>
       </button>
+      <button class="mode" id="blitzsolo" type="button">
+        <b><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Speed round</b>
+        <span>Beat the clock: name as many as you can, with a rising multiplier.</span>
+      </button>
       <button class="mode" id="sortsolo" type="button">
         <b><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></svg>Sort</b>
         <span>Order five maps by star rating.</span>
@@ -801,6 +806,7 @@ body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #ga
     <div class="opts" id="l_hints"><label><input id="c_hints" type="checkbox"> Hints: after half of the time, show the song title’s first letters (−40% song points)</label></div>
     <p class="muted" id="bgInfo"></p>
     <p class="note" id="bgNote" hidden></p>
+    <div class="invp" id="invp" hidden></div>
     <p class="muted" id="hint" style="margin-top:10px"></p>
     <div class="row"><button class="btn go" id="start" type="button">Start</button><button class="btn" id="leave" type="button">Leave</button></div>
   </section>
@@ -842,6 +848,16 @@ body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #ga
     <div id="sortBox"></div>
   </section>
 
+  <section class="sec" id="blitz" hidden>
+    <h2>Speed round <button class="btn sm" id="blitzBack" type="button">Back</button></h2>
+    <div id="blitzBox"></div>
+  </section>
+
+  <section class="sec" id="replay" hidden>
+    <h2>Game recap</h2>
+    <div id="replayBox"></div>
+  </section>
+
   <section class="sec" id="prof" hidden>
     <h2>Your profile <button class="btn sm" id="profBack" type="button">Back</button></h2>
     <div id="profBox"></div>
@@ -853,9 +869,10 @@ body.sorting #game{position:sticky;top:0;z-index:5;padding:12px}body.sorting #ga
     <p class="muted" id="finalNote" style="margin-top:8px"></p>
     <p class="streak big" id="streakEnd" hidden></p>
     <p class="muted" id="chRes" style="margin-top:6px"></p>
+    <div class="drc" id="drc" hidden></div>
     <p class="muted" id="rmNote" style="margin-top:6px"></p>
     <p class="muted" id="shareNote"></p><img id="shareImg" alt="Your result card" hidden style="max-width:100%;margin-top:10px;border-radius:12px">
-    <div class="row"><button class="btn go" id="again" type="button">Rematch</button><button class="btn" id="shareCard" type="button" hidden>Share card</button><button class="btn" id="chBtn" type="button" hidden>Challenge a friend</button><button class="btn" id="leave2" type="button">Leave</button></div>
+    <div class="row"><button class="btn go" id="again" type="button">Rematch</button><button class="btn" id="shareCard" type="button" hidden>Share card</button><button class="btn" id="chBtn" type="button" hidden>Challenge a friend</button><button class="btn" id="rcBtn" type="button" hidden>Share recap</button><button class="btn" id="leave2" type="button">Leave</button></div>
   </section>
 
   <section class="sec" id="lb">
@@ -980,10 +997,10 @@ const pdot=p=>{const ms=p.id===me&&myPing!=null?myPing:p.ms,d=el('b','pd l'+pbuc
 function paintPing(){const e=$('pingdot');if(!e)return;if(!ws||myPing==null){e.hidden=true;return}e.hidden=false;e.className='l'+pbucket(myPing);e.textContent=Math.round(myPing)+' ms';e.title='Your connection to the game server. If this is red, the lag is yours.'}
 function connect(c,create){
   if(API.includes('YOURNAME'))return status('Not connected yet: paste your server URL into API in this page’s script.');
-  const name=$('nick').value.trim()||(solo()?'Player':'');if(!name){const k0=kind;kind=null;return askName(()=>{kind=k0;connect(c,create)})}
+  const name=$('nick').value.trim()||(solo()||WATCH?'Viewer':'');if(!name){const k0=kind;kind=null;return askName(()=>{kind=k0;connect(c,create)})}
   try{localStorage.setItem('ozu:nick',name)}catch(e){}
   idleClosed=false;$('again').disabled=false;err('');svErr='';status('Connecting…');code=c;ws=new WebSocket(API.replace(/^http/,'ws')+'/lobby/'+c);
-  ws.onopen=async()=>{const token=await getTok();tx({t:'join',name,create,daily:daily(),kind:kind==='bgsolo'?'bg':kind==='ozsolo'||kind==='ozdaily'?'oz':undefined,token});clearInterval(pingT);myPing=null;lastPB=null;const pg=()=>{if(ws&&ws.readyState===1){pingAt=performance.now();ws.send('ping')}};   /* the plain word is answered by the server runtime without waking the game object */setTimeout(pg,600);pingT=setInterval(pg,3000)};
+  ws.onopen=async()=>{const token=await getTok();tx({t:'join',name:WATCH&&!$('nick').value.trim()?'Viewer':name,create,watch:WATCH||undefined,daily:daily(),kind:kind==='bgsolo'?'bg':kind==='ozsolo'||kind==='ozdaily'?'oz':undefined,token});clearInterval(pingT);myPing=null;lastPB=null;const pg=()=>{if(ws&&ws.readyState===1){pingAt=performance.now();ws.send('ping')}};   /* the plain word is answered by the server runtime without waking the game object */setTimeout(pg,600);pingT=setInterval(pg,3000)};
   ws.onmessage=e=>{if(e.data==='pong'){myPing=Math.max(0,performance.now()-pingAt);paintPing();const b=pbucket(myPing);if(b!==lastPB){lastPB=b;tx({t:'lat',ms:myPing})}return}
     const m=JSON.parse(e.data);
     if(m.t==='hello')me=m.id;else if(m.t==='names')NAMES={song:m.songs,artist:m.artists};
@@ -998,14 +1015,14 @@ function connect(c,create){
     fxClear();const was=me;kind=null;ws=null;st=null;me=null;lastKey=null;V=null;duck(false);show('menu');err(svErr||(was?'Disconnected from the server.':'Couldn’t connect to the server.'));loadLb()};
   ws.onerror=()=>status('Couldn’t connect to the server.');
 }
-function leave(){fxClear();const w=ws;ws=null;st=null;me=null;lastKey=null;kind=null;V=null;duck(false);err('');status('');
+function leave(){WATCH=false;fxClear();const w=ws;ws=null;st=null;me=null;lastKey=null;kind=null;V=null;duck(false);err('');status('');
   if(w){w.onclose=w.onerror=w.onmessage=null;try{w.close()}catch(e){}}
   try{if(ytReady)yt.pauseVideo()}catch(e){}show('menu')}
 let scr=null;
 function show(id){
   document.body.classList.toggle('ingame',id==='game');
-  ['menu','lobby','game','end','hl','sort','prof'].forEach(s=>$(s).hidden=s!==id);duck(id==='game'&&!(st&&st.q&&(st.q.type==='bg'||st.q.type==='bg_map'||st.q.type==='oz')));   // the site music keeps playing during background questions (no clip audio)
-  if(scr==='sort'&&id!=='sort')stopClip();
+  ['menu','lobby','game','end','hl','sort','blitz','replay','prof'].forEach(s=>$(s).hidden=s!==id);duck(id==='game'&&!(st&&st.q&&(st.q.type==='bg'||st.q.type==='bg_map'||st.q.type==='oz')));   // the site music keeps playing during background questions (no clip audio)
+  if((scr==='sort'||scr==='blitz')&&id!==scr){stopClip();if(scr==='blitz')bzEnd()}
   $('game').hidden=id!=='game'&&id!=='sort';document.body.classList.toggle('sorting',id==='sort');if(id==='sort'){duck(true);$('ctl').hidden=false;$('vctl').hidden=false;$('clip').hidden=false;$('cover').hidden=true}   // Sort plays its clips in the same player
   const lb=id==='menu'||id==='end';$('lb').hidden=!lb;
   if(scr!==id){scr=id;for(const s of [$(id),lb?$('lb'):null]){if(!s)continue;s.classList.remove('enter');void s.offsetWidth;[...s.children].forEach((c,i)=>c.style.setProperty('--i',i));s.classList.add('enter');setTimeout(()=>s.classList.remove('enter'),1000)}
@@ -1069,7 +1086,7 @@ function renderLobby(){
   $('bgInfo').textContent=oz?'Ozillion: name something that fits the question. '+(bomb?'On the bomb, any valid answer is safe, but an answer can only be given once per round, and a rare one (WYSI or Ozillion!) gives a life back.':'Points by rarity: Doo Doo 10 · Those Who Know... 30 · Ball Knowledge 50 · WYSI 80 · Ozillion! 100.'):(c.content!=='clips'||bomb)&&st.bgMult?'Background questions multiply the text points: '+st.bgMult.map((m,i)=>TIER[i]+' ×'+f2(m)).join(' · ')+'. In lobbies every player gets the same difficulty on the same question.':'';
   const nb=$('bgNote');nb.hidden=!(noBg&&(c.content!=='clips'||kind==='bgsolo'));nb.textContent='Backgrounds aren’t available on this server: '+(CAPS.why||'');
   $('start').hidden=!host;const need=!s&&(bomb||duel)&&st.players.length<2;$('start').disabled=need||(noBg&&c.content==='bg');
-  $('hint').textContent=host?(need?(duel?'A duel needs at least 2 players.':'Bomb mode needs at least 2 players.'):(s?'Pick your settings, then start.':'Share the code or invite link, then start.')):'Waiting for the host to start…';
+  paintInv();$('hint').textContent=host?(need?(duel?'A duel needs at least 2 players.':'Bomb mode needs at least 2 players.'):(s?'Pick your settings, then start.':'Share the code or invite link, then start.')):'Waiting for the host to start…';
   if(s&&host&&c.mode==='bomb'){$('c_mode').value='classic';push()}
   if(!s&&!daily()&&host&&c.mode==='classic')push();   // lobbies start as a duel   // solo is classic only
 }
@@ -1216,14 +1233,14 @@ function renderEnd(){
     if(list[0]&&((st.teams?((st.players.find(p=>p.id===me)||{}).lives>0):list[0].id===me)||list.length===1)){setTimeout(confetti,350);sfxp('win')}else if(!spec())sfxp('ok')}
   {const te=$('teamEnd');if(st.teams){const w=st.teams.A.lives>0?'A':'B';te.textContent='🏆 TEAM '+(w==='A'?'PINK':'CYAN')+' WINS';te.className='teamwin '+w;te.hidden=false}else te.hidden=true;
   $('sgEnd').textContent=st.sgBoard&&st.sgBoard.length?'🎯 Best predictors: '+st.sgBoard.map(x=>x.name+' '+x.pts).join(' · '):''}
-  $('shareCard').hidden=!daily()||spec();$('chBtn').hidden=!daily()||spec();paintChRes();if(!daily()){$('shareImg').hidden=true;$('shareNote').textContent=''}
+  $('shareCard').hidden=!daily()||spec();$('chBtn').hidden=!daily()||spec();$('rcBtn').hidden=daily()||!GL.length;paintChRes();paintRecap();if(!daily()){$('shareImg').hidden=true;$('shareNote').textContent=''}
   $('finalNote').textContent=daily()?'Your score is on today’s leaderboard (your best score of the day counts).':'';fxClear();
   const votes=st.rematch||[],mineV=votes.includes(me),sp=spec();paintStreak();
   ozFinal();
   $('again').hidden=daily()||sp;$('again').textContent=solo()?'Play again':(mineV?'Rematch · you voted':'Rematch')+' ('+votes.length+'/'+st.players.length+')';$('again').classList.toggle('on',mineV);
   $('rmNote').textContent=daily()?'':sp?'You joined during the game: you will play in the next one.':solo()?'':'Rematch needs more than half of the players. '+(votes.length?'Voted: '+votes.map(id=>(st.players.find(p=>p.id===id)||{}).name).filter(Boolean).join(', ')+'.':'')
 }
-function render(){const ph=st.phase;ozMode();if(ph!=='lobby')lastN=0;if(ph==='lobby'||ph==='end'){lastKey=null;$('res')._k=null;liveT='';if(ph==='lobby')RUN=[]}   // a new game must never be mistaken for the old one (question keys can repeat)
+function render(){const ph=st.phase;if(ph==='lobby')GL=[];if(ph==='reveal')logRound();ozMode();if(ph!=='lobby')lastN=0;if(ph==='lobby'||ph==='end'){lastKey=null;$('res')._k=null;liveT='';if(ph==='lobby')RUN=[]}   // a new game must never be mistaken for the old one (question keys can repeat)
   ph==='lobby'?renderLobby():ph==='end'?renderEnd():renderGame()}
 let tickS=-1;
 setInterval(()=>{if(!st||!st.q||$('game').hidden)return;const q=st.q,reveal=st.phase==='reveal'||st.phase==='turnReveal',t=reveal?0:Math.max(0,timeLeft(q));blurTick(q,t,reveal);
@@ -1246,7 +1263,7 @@ async function makeLobby(k){
 }
 $('create').onclick=()=>makeLobby('lobby');$('solo').onclick=()=>makeLobby('solo');$('bgsolo').onclick=()=>makeLobby('bgsolo');$('daily').onclick=()=>makeLobby('daily');$('ozdaily').onclick=()=>makeLobby('ozdaily');$('ozsolo').onclick=()=>makeLobby('ozsolo');
 $('join').onclick=()=>{kind='lobby';const c=$('code').value.trim().toUpperCase();c.length===5?connect(c,false):(kind=null,status('Enter the 5-letter lobby code.'))};
-$('leave').onclick=$('leave2').onclick=leave;
+$('leave').onclick=$('leave2').onclick=leave;$('rcBtn').onclick=shareRecap;
 $('c_content').onchange=()=>{if($('c_content').value==='oz'&&+$('c_time').value>=40)$('c_time').value=25;else if($('c_content').value!=='oz'&&+$('c_time').value===25)$('c_time').value=45;push()};
 $('start').onclick=()=>{sfxp('start');err('');tx({t:'start'})};$('again').onclick=()=>{err('');tx({t:'again'})};
 ['c_mode','c_tier','c_time','c_clip','c_hints','c_rounds','c_lives','c_wait','c_teams'].forEach(id=>$(id).onchange=push);
@@ -1281,13 +1298,13 @@ async function openAdmin(){
     m.innerHTML=`<div class="admbox" role="dialog" aria-label="Scoring settings">
       <div class="admhead"><h2>Admin</h2><button class="btn" id="admClose" type="button">Close</button></div>
       <div class="admkey"><input id="admkey" type="text" name="ozu-adm-key" class="secret" placeholder="Admin code" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" value=""><input id="admname" type="text" placeholder="Your name (for the log)" maxlength="24" autocomplete="off" spellcheck="false"><button class="btn" id="admUnlock" type="button">Unlock</button><span class="admst" id="admSt"></span></div>
-      <div id="admBody" hidden><div class="admtabs" id="admtabs"><button type="button" data-t="sc" aria-pressed="true">Scoring</button><button type="button" data-t="maps" aria-pressed="false">Background maps</button><button type="button" data-t="clips" aria-pressed="false">Clips</button><button type="button" data-t="oz" aria-pressed="false">Ozillion</button><button type="button" data-t="rep" aria-pressed="false" id="repTab">Reports</button><button type="button" data-t="health" aria-pressed="false">Health</button><button type="button" data-t="log" aria-pressed="false">Audit log</button><button type="button" data-t="ann" aria-pressed="false">Announcement</button><button type="button" data-t="stats" aria-pressed="false">Stats</button></div>
+      <div id="admBody" hidden><div class="admtabs" id="admtabs"><button type="button" data-t="sc" aria-pressed="true">Scoring</button><button type="button" data-t="maps" aria-pressed="false">Background maps</button><button type="button" data-t="clips" aria-pressed="false">Clips</button><button type="button" data-t="oz" aria-pressed="false">Ozillion</button><button type="button" data-t="rep" aria-pressed="false" id="repTab">Reports</button><button type="button" data-t="health" aria-pressed="false">Health</button><button type="button" data-t="log" aria-pressed="false">Audit log</button><button type="button" data-t="ann" aria-pressed="false">Announcement</button><button type="button" data-t="stats" aria-pressed="false">Stats</button><button type="button" data-t="discord" aria-pressed="false">Discord</button></div>
       <div id="tab_sc"><p class="muted">Drag the handles on the graph: the height at 0 % is the weight, the two flat ends are “full points up to” and “zero points from”, the middle handle bends the curve. Hover for exact values.</p><div class="admgrid"><div>
         <div class="legend" id="legend"></div>
         <div class="chartwrap" id="cw"><svg id="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by relative error for AR, BPM, SR and PP"></svg><div class="tip" id="tip" hidden></div></div>
         <div id="admTable" hidden></div>
         <div class="row"><button class="btn" id="admTbl" type="button">Table view</button></div>
-      </div><div class="admctl" id="admctl"></div></div></div><div id="tab_maps" class="admp" hidden></div><div id="tab_clips" class="admp" hidden></div><div id="tab_oz" class="admp" hidden></div><div id="tab_health" class="admp" hidden></div><div id="tab_ann" class="admp" hidden></div><div id="tab_stats" class="admp" hidden></div><div id="tab_log" class="admp" hidden></div><div id="tab_rep" class="admp" hidden></div></div></div>`;
+      </div><div class="admctl" id="admctl"></div></div></div><div id="tab_maps" class="admp" hidden></div><div id="tab_clips" class="admp" hidden></div><div id="tab_oz" class="admp" hidden></div><div id="tab_health" class="admp" hidden></div><div id="tab_ann" class="admp" hidden></div><div id="tab_stats" class="admp" hidden></div><div id="tab_discord" class="admp" hidden></div><div id="tab_log" class="admp" hidden></div><div id="tab_rep" class="admp" hidden></div></div></div>`;
     $('admkey').value=aKey;$('admname').value=aName;
     $('admClose').onclick=closeAdmin;m.addEventListener('pointerdown',e=>{if(e.target===m)closeAdmin()});
     $('admTbl').onclick=()=>{tableOn=!tableOn;$('admTbl').textContent=tableOn?'Graph view':'Table view';$('cw').hidden=tableOn;$('legend').hidden=tableOn;$('admTable').hidden=!tableOn;drawTable()};
@@ -1620,6 +1637,108 @@ async function sortSubmit(){const S=SORTS;if(!S||S.done)return;S.done=true;
   try{const r=await xApi('/sort/answer',{tok:S.tok,order:S.order.map(m=>m.id)});SORTTOT+=r.score;lsSet('ozu:sorttot',SORTTOT);if(r.score>SORTBEST){SORTBEST=r.score;lsSet('ozu:sortbest',SORTBEST)}$('sortTot').textContent='Total '+SORTTOT;SORTS.res=r;sortPaint(r)}
   catch(e){S.done=false;$('sortBox').append(el('p','muted',e.message||String(e)))}}
 
+/* ---------- Speed round: as many answers as possible before the clock runs out, with a rising multiplier ---------- */
+let BZ=null,BZBEST=(()=>{try{return JSON.parse(lsGet('ozu:bzbest','{}'))||{}}catch(e){return{}}})(),BZNAMES=null;
+const bzKey=()=>BZ.mode+':'+BZ.secs;
+function bzFrame(on){$('game').hidden=!on;document.body.classList.toggle('sorting',on);if(on){duck(true);$('ctl').hidden=true;$('vctl').hidden=false;$('clip').hidden=false;$('cover').hidden=false}}
+function openBlitz(){bzEnd(true);show('blitz');bzSetup()}
+function bzSetup(){const box=$('blitzBox'),pref=BZ&&BZ.pref||{mode:lsGet('ozu:bzmode','clips'),secs:+lsGet('ozu:bzsecs',60)||60};BZ={pref,live:false};
+  const mk=(t,on,f)=>{const b=el('button','btn'+(on?' go':''),t);b.type='button';b.onclick=f;return b};
+  const paint=()=>{const m=el('div','row'),d=el('div','row'),c=el('input','codein');
+    m.append(mk('ozu clips',pref.mode==='clips',()=>{pref.mode='clips';paint()}),mk('Ozillion',pref.mode==='oz',()=>{pref.mode='oz';paint()}));
+    [30,60,90,120].forEach(n=>d.append(mk(n+' s',pref.secs===n,()=>{pref.secs=n;paint()})));
+    c.type='number';c.min=15;c.max=300;c.placeholder='custom';c.value=[30,60,90,120].includes(pref.secs)?'':pref.secs;c.setAttribute('aria-label','Custom length in seconds');c.style.cssText='width:130px;letter-spacing:0;text-transform:none';
+    c.oninput=()=>{const n=Math.round(+c.value);if(n>=15&&n<=300){pref.secs=n;[...d.querySelectorAll('.btn')].forEach(b=>b.classList.remove('go'))}};d.append(c,el('small','muted',' seconds (15–300)'));
+    const go=el('button','btn go','Start');go.type='button';go.onclick=()=>{lsSet('ozu:bzmode',pref.mode);lsSet('ozu:bzsecs',pref.secs);bzStart(pref.mode,pref.secs)};
+    const best=BZBEST[pref.mode+':'+pref.secs];
+    box.replaceChildren(el('p','muted',pref.mode==='clips'?'Name the song from a short clip. Every answer in a row raises your multiplier (up to ×5); a miss or a skip resets it.':'Answer Ozillion questions with whatever fits. Rarer answers score more, and a streak raises your multiplier (up to ×5).'),
+      el('h3',null,'What to play'),m,el('h3',null,'How long'),d,el('p','muted',best?'Your best for this setup: '+best:'No score for this setup yet.'),go)};
+  paint()}
+async function bzStart(mode,secs){const box=$('blitzBox');box.replaceChildren(el('p','muted','Loading…'));
+  try{if(mode==='clips'&&!BZNAMES){const r=await fetch(API+'/blitz/names').then(x=>x.json());BZNAMES=(r.songs||[]).map(v=>[v,norm(v)])}
+    const d=await xApi('/blitz/start',{mode,secs});BZ={mode:d.mode,secs:d.secs,tok:d.tok,score:0,n:0,mult:1,miss:0,live:true,busy:false,t0:0,over:false,pref:{mode,secs}};
+    xEv({t:'page',k:'blitz'});bzGame(d.clip,d.q,true)}
+  catch(e){box.replaceChildren(el('p','muted',e.message||String(e)));const b=el('button','btn','Back');b.type='button';b.onclick=bzSetup;box.append(b)}}
+function bzGame(clip,q,first){const box=$('blitzBox');if(!BZ||!BZ.live)return;
+  if(first){bzFrame(BZ.mode==='clips');
+    const hud=el('div','bzhud'),tm=el('b',null,''),sc=el('b',null,'0'),mu=el('span','pill','×1');tm.id='bzT';sc.id='bzS';mu.id='bzM';
+    const d1=el('div'),d2=el('div');d1.append('Time ',tm);d2.append('Score ',sc);hud.append(d1,d2,mu);const bar=el('div','bzbar');bar.append(el('i'));bar.id='bzBar';
+    const fb=el('p','bzfb','Go!');fb.id='bzF';const area=el('div');area.id='bzQ';box.replaceChildren(hud,bar,area,fb);
+    BZ.t0=performance.now();clearInterval(BZ.iv);BZ.iv=setInterval(bzTick,100);bzTick()}
+  const area=$('bzQ');if(!area)return;BZ.cur={clip,q};
+  const inp=el('input');inp.type='text';inp.id='bzIn';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.placeholder=BZ.mode==='clips'?'song title…':'type one answer…';inp.setAttribute('aria-label','Your answer');
+  const wrap=el('div','bzin');wrap.append(inp);const sk=el('button','btn','Skip');sk.type='button';sk.onclick=()=>bzSend(true);const row=el('div','bzrow');row.append(wrap,sk);
+  area.replaceChildren(...(q?[el('p','bzq',q.text)]:[el('p','muted','Which song is this?')]),row);
+  if(clip)playClip({...clip,id:clip.id});
+  if(BZ.mode==='clips'){attachBz(inp)}else if(q){if(q.am==='fix')attachFix(inp,q.id);else attachLiveAc(inp,null,q.id)}
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.defaultPrevented){e.preventDefault();if(inp._take&&inp._take())return;bzSend(false)}});
+  setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},30)}
+function attachBz(inp){const ul=el('ul','ac');ul.hidden=true;inp.parentNode.append(ul);let idx=-1,cur=[];
+  inp.addEventListener('input',()=>{const q=norm(inp.value);if(q.length<2){ul.hidden=true;return}
+    const res=[];for(const[v,n] of BZNAMES||[]){const r=n.startsWith(q)?0:n.split(' ').some(w=>w.startsWith(q))?1:n.includes(q)?2:3;if(r<3)res.push([r,v]);if(res.length>200)break}
+    res.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));cur=res.slice(0,6).map(x=>x[1]);
+    ul.replaceChildren(...cur.map(v=>{const li=el('li',null,v);li.dataset.sfx='off';li.onpointerdown=e=>{e.preventDefault();inp.value=v;ul.hidden=true;bzSend(false)};return li}));ul.hidden=!cur.length;idx=-1});
+  inp.addEventListener('blur',()=>ul.hidden=true);
+  inp.addEventListener('keydown',e=>{const it=[...ul.children];if(ul.hidden||!it.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();idx=(idx+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((li,i)=>li.classList.toggle('on',i===idx))}
+    else if(e.key==='Enter'&&idx>=0){e.preventDefault();e.stopPropagation();inp.value=it[idx].textContent;ul.hidden=true;idx=-1}
+    else if(e.key==='Escape')ul.hidden=true},true)}
+function bzTick(){if(!BZ||!BZ.live)return;const left=Math.max(0,BZ.secs-(performance.now()-BZ.t0)/1000),t=$('bzT'),b=$('bzBar');
+  if(t)t.textContent=Math.ceil(left)+' s';if(b)b.firstChild.style.width=(100*left/BZ.secs)+'%';if(t)t.classList.toggle('hot',left<=10);
+  if(left<=0&&!BZ.over){BZ.over=true;clearInterval(BZ.iv);const i=$('bzIn');if(i)i.disabled=true;if(!BZ.busy)bzFinish()}}
+async function bzSend(skip){if(!BZ||!BZ.live||BZ.busy||BZ.over)return;const inp=$('bzIn'),g=inp?inp.value.trim():'';if(!skip&&!g)return;BZ.busy=true;if(inp)inp.disabled=true;
+  try{const r=await xApi('/blitz/answer',{tok:BZ.tok,guess:g,skip:!!skip});if(!BZ||!BZ.live)return;
+    BZ.score=r.score;BZ.n=r.n;BZ.mult=r.mult;if(!r.correct)BZ.miss++;sfxp(r.correct?'good':'miss');
+    const f=$('bzF');if(f){f.className='bzfb '+(r.correct?'ok':'bad');f.textContent=r.correct?'+'+r.pts+' · '+(r.label||'Correct!'):(skip?'Skipped':'Missed')+(r.label?' · it was '+r.label:'')}
+    $('bzS').textContent=r.score;const m=$('bzM');m.textContent='×'+r.mult;m.classList.toggle('hot',r.mult>=3);
+    BZ.busy=false;if(r.over||BZ.over){BZ.over=true;return bzFinish()}BZ.tok=r.tok;bzGame(r.clip,r.q,false)}
+  catch(e){if(BZ){BZ.busy=false;const i=$('bzIn');if(i)i.disabled=false;const f=$('bzF');if(f){f.className='bzfb bad';f.textContent=e.message||String(e)}if(BZ.over)bzFinish()}}}
+function bzFinish(){if(!BZ)return;clearInterval(BZ.iv);BZ.live=false;stopClip();bzFrame(false);const box=$('blitzBox'),k=bzKey(),prev=BZBEST[k]||0,nb=BZ.score>prev;
+  if(nb){BZBEST[k]=BZ.score;lsSet('ozu:bzbest',JSON.stringify(BZBEST))}sfxp(nb&&BZ.score>0?'win':'ok');
+  const share=el('button','btn','Copy result');share.type='button';share.onclick=async()=>{const t='I scored '+BZ.score+' in a '+BZ.secs+' s '+(BZ.mode==='oz'?'Ozillion':'ozu clips')+' speed round ('+BZ.n+' right). Beat it: https://shibaa73.github.io/#Apps/OzuGuessr.html';
+    try{if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent))await navigator.share({text:t});else{await navigator.clipboard.writeText(t);share.textContent='Copied!'}}catch(e){}};
+  const again=el('button','btn go','Play again');again.type='button';again.onclick=()=>bzStart(BZ.mode,BZ.secs);const back=el('button','btn','Change setup');back.type='button';back.onclick=()=>{BZ.pref={mode:BZ.mode,secs:BZ.secs};bzSetup()};
+  const row=el('div','row');row.append(again,back,share);
+  box.replaceChildren(el('p','big',BZ.score+' points'),el('p',null,BZ.n+' right · '+BZ.miss+' missed or skipped · '+(BZ.mode==='oz'?'Ozillion':'ozu clips')+', '+BZ.secs+' s'),el('p','muted',nb&&BZ.score>0?'New best for this setup!':'Best for this setup: '+prev),row)}
+function bzEnd(){if(BZ&&BZ.iv)clearInterval(BZ.iv);if(BZ&&BZ.live){BZ.live=false;stopClip();bzFrame(false)}}
+setInterval(()=>{if($('blitz').hidden||!BZ||!BZ.live||BZ.mode!=='clips'||!V||V.preview||!ytReady)return;try{const t=yt.getCurrentTime();if(t>=V.end-.15||t<V.start-1.5)yt.seekTo(V.start,true)}catch(e){}},250);
+
+/* ---------- watching, recap links, people I played with ---------- */
+let WATCH=false,GL=[],GLK=null,RF={recent:[],fav:[]};
+try{RF.recent=JSON.parse(lsGet('ozu:recent','[]'))||[];RF.fav=JSON.parse(lsGet('ozu:fav','[]'))||[]}catch(e){}
+const saveRF=()=>{lsSet('ozu:recent',JSON.stringify(RF.recent.slice(0,20)));lsSet('ozu:fav',JSON.stringify(RF.fav.slice(0,30)))};
+const siteUrl=q=>location.href.replace(/Apps\/OzuGuessr\.html.*$/,'index.html#Apps/OzuGuessr.html?'+q);
+function rememberPlayers(){if(!st||solo()||daily()||WATCH)return;const mine=(st.players.find(p=>p.id===me)||{}).name,ns=st.players.filter(p=>p.id!==me&&p.name!==mine&&!/\(guest\)\s*$/i.test(p.name)).map(p=>p.name);
+  if(!ns.length)return;const k=ns.join('|');if(rememberPlayers._k===k)return;rememberPlayers._k=k;RF.recent=[...ns,...RF.recent.filter(x=>!ns.includes(x))].slice(0,20);saveRF()}
+function logRound(){const R=st&&st.reveal,q=st&&st.q;if(!R||!q||st.cfg.mode==='bomb'||GLK===q.key||WATCH&&false)return;GLK=q.key;
+  const nm=id=>(st.players.find(p=>p.id===id)||{}).name||'?',a=R.answer||{},label=R.oz?(R.text||''):([a.artist,a.song].filter(Boolean).join(' – ')||'Background');
+  GL.push([String(label).slice(0,50),(R.res||[]).map(r=>[nm(r.id),Math.round((+r.total||0)*10)/10])])}
+async function shareOut(txt,note,msg){try{if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);note.textContent=msg}catch(e){note.textContent='Copy this: '+txt}}
+function paintInv(){const b=$('invp');if(!b)return;if(!st||solo()||daily()||WATCH||st.phase!=='lobby'){b.hidden=true;return}rememberPlayers();
+  const here=new Set(st.players.map(p=>p.name)),names=[...RF.fav,...RF.recent.filter(x=>!RF.fav.includes(x))].filter(n=>!here.has(n)).slice(0,10),url=siteUrl('lobby='+code),note=el('small','muted','');
+  b.replaceChildren(el('h3',null,'Invite people'));
+  const row=el('div','row'),mk=(t,f)=>{const x=el('button','btn sm',t);x.type='button';x.onclick=f;return x};
+  row.append(mk('Copy invite link',()=>shareOut('Join my OzuGuessr lobby: '+url,note,'Invite link copied.')),mk('Copy watch link',()=>shareOut('Watch my OzuGuessr game live: '+siteUrl('watch='+code),note,'Watch link copied: anyone with it can look on without playing.')));
+  b.append(row);
+  if(names.length){b.append(el('p','muted','People you played with (click a name to copy a ready-made invite, ★ keeps them at the top):'));const l=el('div','rfl');
+    names.forEach(n=>{const on=RF.fav.includes(n),c=el('span','rfc'),i=el('button','btn sm',n);i.type='button';i.title='Copy an invite for '+n;i.onclick=()=>shareOut(n+', join my OzuGuessr lobby: '+url,note,'Invite for '+n+' copied. Send it to them.');
+      const s=el('button','btn sm'+(on?' on':''),on?'★':'☆');s.type='button';s.title=on?'Remove from favourites':'Keep at the top';s.setAttribute('aria-pressed',on);s.onclick=()=>{RF.fav=on?RF.fav.filter(x=>x!==n):[n,...RF.fav];saveRF();paintInv()};c.append(i,s);l.append(c)});b.append(l)}
+  b.append(note);b.hidden=false}
+function shareRecap(){if(!st||!GL.length)return;const note=$('shareNote'),ps=[...st.players].sort((a,b)=>b.score-a.score).slice(0,8),idx=Object.fromEntries(ps.map((p,i)=>[p.name,i]));
+  const o={m:{duel:'Duel',classic:'Duel'}[st.cfg.mode]||'Game',c:st.cfg.content==='oz'?'Ozillion':'',d:new Date().toISOString().slice(0,10),p:ps.map(p=>[p.name.slice(0,20),Math.round(p.score*10)/10]),r:GL.slice(0,15).map(([l,rs])=>[l,ps.map(p=>{const x=rs.find(y=>y[0]===p.name);return x?x[1]:0})])};
+  let url=API+'/r/'+b64j(o);while(url.length>1800&&o.r.length>1){o.r.pop();url=API+'/r/'+b64j(o)}
+  xEv({t:'page',k:'recapmake'});shareOut('Recap of our OzuGuessr game: '+url,note,'Recap link copied! Anyone can open it to see the scores and every round.')}
+function openReplay(tok){const o=unb64j(tok);if(!o||!Array.isArray(o.p)){return false}
+  const b=$('replayBox'),ps=o.p.slice(0,12).map(x=>[String(x[0]).slice(0,20),+x[1]||0]);b.replaceChildren();
+  b.append(el('p','muted',(o.m||'Game')+(o.c?' · '+o.c:'')+(o.d?' · '+String(o.d).slice(0,10):'')+' · shared recap (scores are as sent by the player who shared it)'));
+  const t=el('table','stt'),h=el('tr');h.append(el('th',null,'#'));ps.forEach(p=>h.append(el('th',null,p[0])));t.append(h);
+  const tot=el('tr');tot.append(el('td',null,'Total'));ps.forEach((p,i)=>{const td=el('td');const bb=el('b',null,String(p[1]));if(i===0)td.append('🏆 ');td.append(bb);tot.append(td)});t.append(tot);
+  (o.r||[]).slice(0,15).forEach((r,i)=>{const tr=el('tr'),sc=(r[1]||[]).map(Number),mx=Math.max(...sc,0);tr.append(el('td',null,(i+1)+'. '+String(r[0]).slice(0,50)));ps.forEach((_,j)=>{const td=el('td',null,String(sc[j]==null?'':sc[j]));if(sc[j]>0&&sc[j]===mx)td.className='bz';tr.append(td)});t.append(tr)});
+  const wrap=el('div','rpw');wrap.append(t);b.append(wrap);const go=el('button','btn go','Play OzuGuessr');go.type='button';go.onclick=()=>show('menu');b.append(go);show('replay');return true}
+try{const q=new URLSearchParams(location.search);if(q.get('r'))setTimeout(()=>{if(!openReplay(q.get('r')))status('That recap link looks damaged.')},300);
+  const w=(q.get('watch')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);if(w.length===5){WATCH=true;$('code').value=w;setTimeout(()=>{kind='lobby';connect(w,false)},700)}}catch(e){}
+
 /* ---------- player profile ---------- */
 async function openProf(){show('prof');const box=$('profBox');box.replaceChildren(el('p','muted','Loading…'));
   try{const r=await fetch(API+'/profile',{headers:await authHdr()}),p=await r.json();if(!r.ok)throw new Error(p.error||('Server '+r.status));profPaint(p)}catch(e){box.replaceChildren(el('p','muted',e.message||String(e)))}}
@@ -1634,7 +1753,7 @@ function profPaint(p){const box=$('profBox'),t=p.tiers||[0,0,0,0,0],tot=t.reduce
     tile('Higher / Lower',String(p.bestHL||0),'best streak · '+(p.hlRuns||0)+' games lost'),
     tile('Map sorting',String(p.sortBest||0)+' / 100',(p.sorts||0)+' rounds · '+(p.sortPerfect||0)+' perfect'),
     tile('Duels',(p.duelWins||0)+' wins',(p.duels||0)+' played'));
-  const bars=el('div','tbars');t.forEach((n,i)=>{const r=el('div','tbar'),f=el('i');f.style.width=(tot?Math.max(2,n/Math.max(...t)*100):0)+'%';f.style.background=OZC[i];r.append(el('span',null,OZN[i]),el('div','bar',f),el('b',null,String(n)));bars.append(r)});
+  const bars=el('div','tbars');t.forEach((n,i)=>{const r=el('div','tbar'),f=el('i');f.style.width=(tot?Math.max(2,n/Math.max(...t)*100):0)+'%';f.style.background=OZC[i];const bb=el('div','bar');bb.append(f);r.append(el('span',null,OZN[i]),bb,el('b',null,String(n)));bars.append(r)});
   box.replaceChildren(el('h3',null,p.name||'Your profile'),g,el('h3',null,'Rarity of your matched answers'),bars)}
 
 /* ---------- share card (daily runs): a picture for Discord ---------- */
@@ -1692,6 +1811,14 @@ function paintWarn(){const w=$('warnBar');if(!w)return;const need=[];   // (a st
   const s=Math.max(0,(lbEnd-Date.now())/1000);w.hidden=false;w.className='warnbar'+(s<4*3600?' hot':'');
   w.textContent='🔥 Your '+need.map(([n,k])=>k+'-day '+n+' streak').join(' and ')+(need.length>1?' end':' ends')+' in '+hms(s)+'. Play today’s '+(need.length>1?'dailies':need[0][0])+' to keep '+(need.length>1?'them':'it')+'.'}
 function paintBadge(){const b=$('sbadge');if(!b)return;const n=Math.max(STREAK?STREAK.s:0,OZSTREAK?OZSTREAK.s:0);b.hidden=!n;b.textContent='🔥 '+n;b.title='Your daily streak: '+n+' day'+(n===1?'':'s')}
+/* ----- the daily recap: how you did compared with everybody who played today ----- */
+function paintRecap(){const b=$('drc');if(!b)return;const r=daily()&&st&&st.phase==='end'&&!spec()?st.recap:null;if(!r||!r.n){b.hidden=true;return}
+  b.replaceChildren();const tile=(big,sub)=>{const d=el('div','drt');d.append(el('b',null,big),el('span',null,sub));return d},g=el('div','drg');
+  if(r.pct!=null)g.append(tile(r.pct+'%','Better than '+r.pct+'% of today’s players'));
+  g.append(tile('#'+r.rank,'Rank among '+r.n+' player'+(r.n===1?'':'s')));
+  if(r.hardest){const h=r.hardest;g.append(tile(h.avg+'%','Hardest: round '+h.i+(h.label?' ('+h.label+')':'')+', players got '+h.avg+' % on average'+(h.mine!=null?' · you '+h.mine+' %':'')));
+    if(h.wrong)g.append(tile('“'+h.wrong.t+'”','Most common wrong answer there ('+h.wrong.n+' players)'))}
+  b.append(el('h3',null,'Today compared to everyone'),g);b.hidden=false}
 function paintChRes(){const e=$('chRes');if(!e)return;e.textContent='';if(!daily()||!st||st.phase!=='end')return;
   const m=st.players.find(p=>p.id===me);if(!m)return;const oz=kind==='ozdaily',parts=[];
   if(chLive()&&(CH.k==='oz')===oz){const d=Math.round((m.score-CH.s)*100)/100;parts.push(d>0?'⚔ You beat '+CH.n+' by '+f2(d)+'!':d===0?'⚔ A tie with '+CH.n+'.':'⚔ '+CH.n+' is ahead by '+f2(-d)+'.')}
@@ -1714,7 +1841,7 @@ $('nmGo').onclick=()=>nmDone($('nmIn').value);$('nmGuest').onclick=()=>nmDone($(
 $('nmIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nmDone($('nmIn').value)}});
 $('nmBack').addEventListener('keydown',e=>{if(e.key==='Escape'){$('nmBack').hidden=true;nmNext=null}});$('nmBack').addEventListener('click',e=>{if(e.target===$('nmBack')){$('nmBack').hidden=true;nmNext=null}});
 /* ---------- buttons ---------- */
-$('hlsolo').onclick=()=>{xEv({t:'page',k:'hl'});openHL()};$('sortsolo').onclick=()=>{xEv({t:'page',k:'sort'});openSort()};$('profbtn').onclick=()=>{xEv({t:'page',k:'profile'});openProf()};
+$('blitzsolo').onclick=openBlitz;$('blitzBack').onclick=()=>{bzEnd();show('menu')};$('hlsolo').onclick=()=>{xEv({t:'page',k:'hl'});openHL()};$('sortsolo').onclick=()=>{xEv({t:'page',k:'sort'});openSort()};$('profbtn').onclick=()=>{xEv({t:'page',k:'profile'});openProf()};
 ['hlBack','sortBack','profBack'].forEach(id=>$(id).onclick=()=>show('menu'));$('shareCard').onclick=()=>{xEv({t:'page',k:'share'});shareCard()};$('chBtn').onclick=makeChallenge;
 
 /* ---------- admin: map pool + Ozillion tabs (the Scoring tab is above) ---------- */
@@ -1727,9 +1854,9 @@ const readJson=inp=>new Promise((res,rej)=>{const f=inp.files[0];if(!f)return re
 const inited={};
 async function repBadge(){try{const d=await adm('/admin/oz/overview'),b=$('repTab');if(b)b.textContent='Reports'+(d.reports?' ('+d.reports+')':'')}catch(e){}}
 function admTabs(){
-  const bar=$('admtabs'),T={sc:$('tab_sc'),maps:$('tab_maps'),clips:$('tab_clips'),oz:$('tab_oz'),rep:$('tab_rep'),health:$('tab_health'),log:$('tab_log'),ann:$('tab_ann'),stats:$('tab_stats')};
+  const bar=$('admtabs'),T={sc:$('tab_sc'),maps:$('tab_maps'),clips:$('tab_clips'),oz:$('tab_oz'),rep:$('tab_rep'),health:$('tab_health'),log:$('tab_log'),ann:$('tab_ann'),stats:$('tab_stats'),discord:$('tab_discord')};
   bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    for(const k in T)T[k].hidden=k!==b.dataset.t;if((b.dataset.t==='maps'||b.dataset.t==='clips')&&!inited[b.dataset.t]){inited[b.dataset.t]=1;initPool(b.dataset.t)}if((b.dataset.t==='oz'||b.dataset.t==='rep')&&!inited.oz){inited.oz=1;initOz()}if(b.dataset.t==='health'&&!inited.health){inited.health=1;initHealth()}if(b.dataset.t==='log')initLog();if(b.dataset.t==='ann')initAnn();if(b.dataset.t==='stats')initStats()})}
+    for(const k in T)T[k].hidden=k!==b.dataset.t;if((b.dataset.t==='maps'||b.dataset.t==='clips')&&!inited[b.dataset.t]){inited[b.dataset.t]=1;initPool(b.dataset.t)}if((b.dataset.t==='oz'||b.dataset.t==='rep')&&!inited.oz){inited.oz=1;initOz()}if(b.dataset.t==='health'&&!inited.health){inited.health=1;initHealth()}if(b.dataset.t==='log')initLog();if(b.dataset.t==='ann')initAnn();if(b.dataset.t==='stats')initStats();if(b.dataset.t==='discord')initDiscord()})}
 
 /* ----- audit log: who changed what, and the aliases the server added by itself (undoable) ----- */
 /* ----- statistics: what the server counted (anonymous counters per day, sent in batches) ----- */
@@ -1740,26 +1867,38 @@ async function initStats(){const box=$('tab_stats');box.replaceChildren(el('p','
     const tbl=(head,rows)=>{const t=el('table','stt'),h=el('tr');head.forEach(x=>h.append(el('th',null,x)));t.append(h);rows.forEach(r=>{const tr=el('tr');r.forEach(c=>{const td=el('td');if(c instanceof Node)td.append(c);else td.textContent=c;tr.append(td)});t.append(tr)});return t};
     const starts=x=>Object.keys(x.c||{}).filter(k=>k.startsWith('start.')).reduce((p,k)=>p+x.c[k],0),fins=x=>Object.keys(x.c||{}).filter(k=>k.startsWith('finish.')).reduce((p,k)=>p+x.c[k],0);
     box.replaceChildren(el('h3',null,'Per day (UTC)'),tbl(['Day','Visitors','Games started','Finished','Finish rate','Multiplayer','Higher/Lower','Sort','Flagged'],days.map(x=>[x.day,num(x.visitors),num(starts(x)),num(fins(x)),pct(fins(x),starts(x)),num(C(x,'multi')),num(C(x,'start.hl')),num(C(x,'start.sort')),num(C(x,'susp.fast')+C(x,'susp.score'))])));
-    const kinds=[['daily','Daily ozu'],['ozdaily','Daily Ozillion'],['classic','Clips'],['ozsolo','Ozillion solo'],['oz','Ozillion lobby'],['blur','Cover blur'],['bg','Backgrounds'],['mixed','Mixed'],['bomb','Bomb'],['duel','Duel'],['hl','Higher / Lower'],['sort','Sort']],mx=Math.max(1,...kinds.map(([k])=>sum('start.'+k))),solo=k=>k==='hl'||k==='sort';
+    const kinds=[['daily','Daily ozu'],['ozdaily','Daily Ozillion'],['classic','Clips'],['ozsolo','Ozillion solo'],['oz','Ozillion lobby'],['blur','Cover blur'],['bg','Backgrounds'],['mixed','Mixed'],['bomb','Bomb'],['duel','Duel'],['hl','Higher / Lower'],['sort','Sort'],['blitz','Speed round']],mx=Math.max(1,...kinds.map(([k])=>sum('start.'+k))),solo=k=>k==='hl'||k==='sort';
     box.append(el('h3',null,'Which modes get played (last '+days.length+' days)'),tbl(['Mode','Started','Finished','Finish rate'],kinds.filter(([k])=>sum('start.'+k)).sort((a,b)=>sum('start.'+b[0])-sum('start.'+a[0])).map(([k,n])=>{const bar=el('span'),b=el('i','bar');b.style.width=Math.max(2,Math.round(120*sum('start.'+k)/mx))+'px';bar.append(b,String(num(sum('start.'+k))));return[n,bar,solo(k)?'–':num(sum('finish.'+k)),solo(k)?'–':pct(sum('finish.'+k),sum('start.'+k))]})));
     const has=k=>days.some(x=>Object.keys(x.c||{}).some(c=>c.startsWith('quit.'+k+'.'))),
       qrows=kinds.filter(([k])=>has(k)).map(([k,n])=>{const rs=[];let tot=0;for(let r=1;r<=20;r++){const v=sum('quit.'+k+'.r'+r);if(v){rs.push('R'+r+' '+v);tot+=v}}return[n,rs.join(' · '),pct(tot,sum('start.'+k))]});
     box.append(el('h3',null,'Where people leave mid-game'),qrows.length?tbl(['Mode','Left during round …','Share of games started'],qrows):el('p','muted','Nobody left a game early yet.'));
-    box.append(el('h3',null,'Features opened'),tbl(['What','Times'],[['Profile','page.profile'],['Higher / Lower menu','page.hl'],['Sort menu','page.sort'],['Share card','page.share'],['Challenge links made','page.chmake'],['Challenge links opened','challenge.open'],['Challenge links played from','page.chlink'],['Guesses refused as too fast','susp.fast'],['Daily scores cut (impossible)','susp.score']].map(([n,k])=>[n,num(sum(k))])),el('p','muted','Visitors are counted from a random id stored in the visitor’s browser, with no name or account. Counters reach the server in batches, so the newest minutes can be missing.'))}
+    box.append(el('h3',null,'Features opened'),tbl(['What','Times'],[['Profile','page.profile'],['Higher / Lower menu','page.hl'],['Sort menu','page.sort'],['Share card','page.share'],['Challenge links made','page.chmake'],['Challenge links opened','challenge.open'],['Challenge links played from','page.chlink'],['Recap links made','page.recapmake'],['Recap links opened','recap.open'],['Guesses refused as too fast','susp.fast'],['Daily scores cut (impossible)','susp.score']].map(([n,k])=>[n,num(sum(k))])),el('p','muted','Visitors are counted from a random id stored in the visitor’s browser, with no name or account. Counters reach the server in batches, so the newest minutes can be missing.'))}
   catch(e){box.replaceChildren(el('p','bad',e.message))}}
 /* ----- live announcement: a bar above the navbar for everybody, closable, gone by itself after the chosen time ----- */
+async function initDiscord(){const box=$('tab_discord');box.replaceChildren();
+  const cur=el('div','stat'),inp=el('input'),auto=el('input'),save=el('button','btn go','Save'),test=el('button','btn','Send a test message'),now=el('button','btn','Post today’s daily now'),off=el('button','btn','Remove the webhook'),out=el('div','stat');
+  inp.type='text';inp.placeholder='https://discord.com/api/webhooks/…';inp.style.cssText='width:100%;box-sizing:border-box';inp.autocomplete='off';auto.type='checkbox';save.type=test.type=now.type=off.type='button';
+  const lab=el('label','row');lab.append(auto,' Post automatically every day: “today’s daily is live”, yesterday’s winners and the streak leaders');
+  const load=async()=>{try{const d=await adm('/admin/discord');auto.checked=!!d.auto;cur.className='stat'+(d.has?' ok':'');cur.textContent=d.has?'Webhook saved: '+d.masked+(d.auto?' · automatic posts on'+(d.lastDay?' (last: '+d.lastDay+')':''):' · automatic posts off'):'No webhook saved yet.'}catch(e){say(cur,e.message,'bad')}};
+  const act=async(b,ok)=>{try{await b();say(out,ok,'ok');await load()}catch(e){say(out,e.message,'bad')}};
+  save.onclick=()=>act(async()=>{const o={auto:auto.checked};if(inp.value.trim())o.url=inp.value.trim();await adm('/admin/discord',o);inp.value=''},'Saved.');
+  test.onclick=()=>act(()=>adm('/admin/discord',{test:true}),'Test message sent: look in your Discord channel.');
+  now.onclick=()=>act(()=>adm('/admin/discord',{postDaily:true}),'Posted.');
+  off.onclick=()=>act(()=>adm('/admin/discord',{clear:true}),'Webhook removed.');
+  const r1=el('div','row'),r2=el('div','row');r1.append(save);r2.append(test,now,off);
+  box.append(el('p','muted','In Discord: channel settings → Integrations → Webhooks → New webhook → Copy URL, and paste it here. The URL stays on the server and is never shown again, only its end. Automatic posts go out once per day, shortly after the first visitor of the new day opens the game.'),cur,inp,lab,r1,r2,out);load()}
 async function initAnn(){const box=$('tab_ann');box.replaceChildren();
-  const cur=el('div','stat'),ta=el('textarea'),cnt=el('small','muted'),dur=el('select'),sty=el('select'),pub=el('button','btn go','Publish'),clr=el('button','btn','Remove the current one'),pv=el('div','annbar info'),say2=el('div','stat');
-  ta.maxLength=280;ta.rows=3;ta.placeholder='What should everybody read? (links starting with https:// become clickable)';ta.style.cssText='width:100%;box-sizing:border-box';
+  const cur=el('div','stat'),ta=el('textarea'),cnt=el('small','muted'),dur=el('select'),sty=el('select'),pub=el('button','btn go','Publish'),dcx=el('input'),dcl=el('label','row'),clr=el('button','btn','Remove the current one'),pv=el('div','annbar info'),say2=el('div','stat');
+  dcx.type='checkbox';dcl.append(dcx,' Also post it in Discord (needs a webhook in the Discord tab)');ta.maxLength=280;ta.rows=3;ta.placeholder='What should everybody read? (links starting with https:// become clickable)';ta.style.cssText='width:100%;box-sizing:border-box';
   [['15','15 minutes'],['60','1 hour'],['180','3 hours'],['720','12 hours'],['1440','1 day'],['4320','3 days'],['10080','7 days']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;dur.append(o)});dur.value='60';
   [['info','Info (blue)'],['warn','Warning (amber)'],['good','Good news (green)']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;sty.append(o)});
   pub.type=clr.type='button';pv.style.cssText='position:static;animation:none;margin:8px 0;border-radius:8px;border-width:0 0 2px';
   const prev=()=>{cnt.textContent=ta.value.length+' / 280';pv.className='annbar '+sty.value;pv.textContent=ta.value.trim()||'Preview of the bar'};ta.oninput=prev;sty.onchange=prev;prev();
   const row1=el('div','row'),row2=el('div','row');row1.append(el('label',null,'Stays for '),dur,el('label',null,' Colour '),sty);row2.append(pub,clr);
   const load=async()=>{try{const d=await adm('/admin/announce');if(d.ann){const left=Math.max(0,Math.round((d.ann.until-Date.now())/60000));cur.className='stat ok';cur.textContent='Live now ('+(left>=120?Math.round(left/60)+' h':left+' min')+' left, until '+new Date(d.ann.until).toLocaleString()+'): '+d.ann.text}else{cur.className='stat';cur.textContent='No announcement is live.'}}catch(e){say(cur,e.message,'bad')}};
-  pub.onclick=async()=>{if(!ta.value.trim())return say(say2,'Write the text first.','bad');pub.disabled=true;try{await adm('/admin/announce',{text:ta.value,minutes:+dur.value,style:sty.value});say(say2,'Published. Visitors with the site open see it within about 2 minutes; everybody else when they arrive.','ok');await load()}catch(e){say(say2,e.message,'bad')}pub.disabled=false};
+  pub.onclick=async()=>{if(!ta.value.trim())return say(say2,'Write the text first.','bad');pub.disabled=true;try{const ar=await adm('/admin/announce',{text:ta.value,minutes:+dur.value,style:sty.value,discord:dcx.checked});say(say2,(ar.discordError?'Discord failed: '+ar.discordError+'. ':ar.discord?'Also posted in Discord. ':'')+'Published. Visitors with the site open see it within about 2 minutes; everybody else when they arrive.','ok');await load()}catch(e){say(say2,e.message,'bad')}pub.disabled=false};
   clr.onclick=async()=>{try{await adm('/admin/announce',{clear:true});say(say2,'Removed.','ok');await load()}catch(e){say(say2,e.message,'bad')}};
-  box.append(el('p','muted','A thin bar above the navbar on every page. People can close it with the ×; it disappears by itself when the time is up. A new announcement shows again even for people who closed the last one.'),cur,ta,cnt,row1,pv,row2,say2);load()}
+  box.append(el('p','muted','A thin bar above the navbar on every page. People can close it with the ×; it disappears by itself when the time is up. A new announcement shows again even for people who closed the last one.'),cur,ta,cnt,row1,dcl,pv,row2,say2);load()}
 async function initLog(){const box=$('tab_log');box.replaceChildren();const f=el('input'),rf=el('button','btn','Refresh'),out=el('div','alog');f.type='text';f.placeholder='Filter (name, action, text…)';rf.type='button';
   box.append(el('p','muted','Every change made in this panel and every alias the server added by itself. The name is what the admin typed when unlocking; the device is a short fingerprint of the connection, so you can tell two people apart even if they share the code.'),f,rf,out);
   const paint=list=>{const q=f.value.trim().toLowerCase(),rows=list.filter(e=>!q||JSON.stringify(e).toLowerCase().includes(q));out.replaceChildren(...rows.map(e=>{const r=el('div','lrow'+(e.undone?' undone':'')),d=new Date(e.at);
@@ -1956,18 +2095,23 @@ function initOz(){
 
 <!-- first-visit invitation to the Discord server -->
 <style>
-#dcBack{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.72);backdrop-filter:blur(3px)}
-#dcBack[hidden]{display:none}
-#dcBox{width:min(440px,100%);background:var(--panel-2,#121a40);color:var(--text,#e8eeff);border:1px solid var(--border,rgba(160,190,255,.18));border-radius:14px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:dcIn .25s ease}
-#dcBox h2{margin:0 0 8px;font-size:1.25rem}
-#dcBox p{margin:0 0 16px;color:var(--muted,#8d9bc6);line-height:1.5}
-#dcBox .dcrow{display:flex;gap:10px;flex-wrap:wrap}
-#dcBox button{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer;text-decoration:none;border:1px solid var(--border,rgba(160,190,255,.18));color:inherit;background:transparent}
-#dcBox button.dcgo{background:#5865f2;border-color:#5865f2;color:#fff}
-#dcBox button.dcgo:hover{filter:brightness(1.1)}#dcBox button:hover{background:rgba(160,190,255,.1)}
+#dcBack,#vcBack{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.72);backdrop-filter:blur(3px)}
+#dcBack[hidden],#vcBack[hidden]{display:none}
+#dcBox,#vcBox{width:min(440px,100%);background:var(--panel-2,#121a40);color:var(--text,#e8eeff);border:1px solid var(--border,rgba(160,190,255,.18));border-radius:14px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:dcIn .25s ease}
+#dcBox h2,#vcBox h2{margin:0 0 8px;font-size:1.25rem}
+#dcBox p,#vcBox p{margin:0 0 16px;color:var(--muted,#8d9bc6);line-height:1.5}
+#dcBox .dcrow,#vcBox .dcrow{display:flex;gap:10px;flex-wrap:wrap}
+#dcBox button,#vcBox button{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer;text-decoration:none;border:1px solid var(--border,rgba(160,190,255,.18));color:inherit;background:transparent}
+#dcBox button.dcgo,#vcBox button.dcgo{background:#5865f2;border-color:#5865f2;color:#fff}
+#dcBox button.dcgo:hover,#vcBox button.dcgo:hover{filter:brightness(1.1)}#dcBox button:hover,#vcBox button:hover{background:rgba(160,190,255,.1)}
 @keyframes dcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#dcBox{animation:none}}
+@media(prefers-reduced-motion:reduce){#dcBox,#vcBox{animation:none}}
 </style>
+<div id="vcBack" hidden><div id="vcBox" role="dialog" aria-modal="true" aria-labelledby="vcT" aria-describedby="vcD">
+  <h2 id="vcT">Heads up</h2>
+  <p id="vcD">This site is <b>VIBE CODED</b>. I did work on the back-end, but it’s mostly AI.</p>
+  <div class="dcrow"><button type="button" class="dcgo" id="vcOk">Got it</button></div>
+</div></div>
 <div id="dcBack" hidden><div id="dcBox" role="dialog" aria-modal="true" aria-labelledby="dcT" aria-describedby="dcD">
   <h2 id="dcT">Join the Discord server</h2>
   <p id="dcD">Join my Discord server to challenge other players, share your scores or give feedback.</p>
@@ -1983,7 +2127,16 @@ document.getElementById('dcMenuBtn').onclick=dcOpen;
   const close=()=>{back.hidden=true;document.removeEventListener('keydown',key);try{localStorage.setItem(K,'1')}catch(e){}};
   const key=e=>{if(e.key==='Escape')close();else if(e.key==='Tab'){const f=[document.getElementById('dcJoin'),document.getElementById('dcLater')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
   document.getElementById('dcLater').onclick=close;document.getElementById('dcJoin').onclick=()=>{dcOpen();close()};back.onclick=e=>{if(e.target===back)close()};
-  setTimeout(()=>{back.hidden=false;document.addEventListener('keydown',key);document.getElementById('dcJoin').focus()},800);
+  window.dcStart=()=>setTimeout(()=>{back.hidden=false;document.addEventListener('keydown',key);document.getElementById('dcJoin').focus()},800);
+})();
+(function(){   // the one-time notice; the Discord invitation follows once it is closed
+  const K='ozu:vibe',back=document.getElementById('vcBack'),next=()=>{if(window.dcStart)window.dcStart()};let seen=false;
+  try{seen=!!localStorage.getItem(K)}catch(e){}
+  if(seen||new URLSearchParams(location.search).has('admin'))return next();
+  const close=()=>{back.hidden=true;document.removeEventListener('keydown',key);try{localStorage.setItem(K,'1')}catch(e){}next()};
+  const key=e=>{if(e.key==='Escape'||e.key==='Enter')close();else if(e.key==='Tab'){e.preventDefault();document.getElementById('vcOk').focus()}};
+  document.getElementById('vcOk').onclick=close;back.onclick=e=>{if(e.target===back)close()};
+  setTimeout(()=>{back.hidden=false;document.addEventListener('keydown',key);document.getElementById('vcOk').focus()},500);
 })();
 </script>
 <script src="../assets/site.js"></script>
